@@ -96,6 +96,44 @@ namespace splashkit_lib
     vector<line> lines_from(const rectangle &rect);
 
     /**
+     * Returns an array of lines from a supplied quad.
+     *
+     * @param q The quad to get the lines from
+     * @return  An array containing 4 lines
+     *
+     * @attribute suffix  quad
+     */
+    vector<line> lines_from(const quad &q);
+
+    /**
+     * Detects if a ray intersects a line.
+     *
+     * @param origin        The starting point of the ray
+     * @param heading       The direction of the ray as a vector
+     * @param l             The line to check for intersection
+     * @returns             True if the ray intersects the line, false otherwise
+     */
+    bool line_ray_intersection(const point_2d &origin, const vector_2d &heading, const line &l);
+
+    /**
+     * Detects if a ray intersects a line. If an intersection is found, the
+     * `hit_point` and `hit_distance` are set to the point of intersection and the
+     * distance from the ray's origin to the intersection point. If no intersection is found,
+     * `hit_point` and `hit_distance` are not modified.
+     *
+     * @param origin        The starting point of the ray
+     * @param heading       The direction of the ray as a vector
+     * @param l             The line to check for intersection
+     * @param hit_point     The point to set to where the ray intersects the line
+     * @param hit_distance  The double to set to the distance from the ray's origin to
+     *                      the intersection point
+     * @returns             True if the ray intersects the line, false otherwise
+     *
+     * @attribute suffix    with_hit_point_and_distance
+     */
+    bool line_ray_intersection(const point_2d &origin, const vector_2d &heading, const line &l, point_2d &hit_point, double &hit_distance);
+
+    /**
      * Returns the point at which two lines would intersect. This point may lie
      * past the end of one or both lines.
      *
