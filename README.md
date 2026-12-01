@@ -1,5 +1,6 @@
 # SplashKit Core Library
 
+<!-- Exercise GitHub Actions with a comment-only change. -->
 <img width="150px" align="right" src="https://github.com/thoth-tech/.github/blob/main/images/splashkit.png" alt="SplashKit Logo"/>
 
 **SplashKit Core** is the heart of the SplashKit SDK—a comprehensive library of functions and tools designed for beginner programmers to develop games and applications. SplashKit Core provides fundamental capabilities for handling graphics, input, audio, networking, and more, making it an ideal toolkit for introductory programming projects and game development.
