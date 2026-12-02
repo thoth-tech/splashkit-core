@@ -331,6 +331,113 @@ TEST_CASE("can perform circle geometry", "[geometry]")
         heading = vector_to(-1.0, 0.0);
         REQUIRE(ray_circle_intersect_distance(origin, heading, c) == -1.0f);
     }
+    SECTION("can calculate ray circle perimeter intersect distance")
+    {
+        point_2d origin = point_at(155.0, 100.0);
+        vector_2d heading = vector_to(-1.0, 0.0);
+        circle c = circle_at(100.0, 100.0, 50.0);
+
+        // Ray outside of the circle, aimed to the left at it
+        REQUIRE(ray_circle_perimeter_intersect_distance(origin, heading, c) == Catch::Detail::Approx(5.0f).margin(__FLT_EPSILON__));
+
+        // Ray outside of the circle, aimed to the right at it
+        origin = point_at(45.0, 100.0);
+        heading = vector_to(1.0, 0.0);
+        REQUIRE(ray_circle_perimeter_intersect_distance(origin, heading, c) == Catch::Detail::Approx(5.0f).margin(__FLT_EPSILON__));
+
+        // Ray outside of the circle, aimed up at it
+        origin = point_at(100.0, 155.0);
+        heading = vector_to(0.0, -1.0);
+        REQUIRE(ray_circle_perimeter_intersect_distance(origin, heading, c) == Catch::Detail::Approx(5.0f).margin(__FLT_EPSILON__));
+
+        // Ray outside of the circle, aimed down at it
+        origin = point_at(100.0, 45.0);
+        heading = vector_to(0.0, 1.0);
+        REQUIRE(ray_circle_perimeter_intersect_distance(origin, heading, c) == Catch::Detail::Approx(5.0f).margin(__FLT_EPSILON__));
+
+        // Ray inside the circle, aimed down at perimeter
+        origin = point_at(100.0, 100.0 + EPSILON);
+        heading = vector_to(0.0, 1.0);
+        REQUIRE(ray_circle_perimeter_intersect_distance(origin, heading, c) == Catch::Detail::Approx(50.0f).margin(__FLT_EPSILON__));
+
+        // Ray outside the circle, aimed diagonally down-right at it
+        origin = point_at(0.0, 0.0);
+        heading = vector_to(1.0, 1.0);
+        REQUIRE(ray_circle_perimeter_intersect_distance(origin, heading, c) == Catch::Detail::Approx(100.0f * sqrt(2.0f) - 50.0f).margin(__FLT_EPSILON__));
+
+        // Ray outside the circle, aimed left away from it
+        origin = point_at(0.0, 0.0);
+        heading = vector_to(-1.0, 0.0);
+        REQUIRE(ray_circle_perimeter_intersect_distance(origin, heading, c) == -1.0f);
+    }
+    SECTION("can detect circle perimeter ray intersection")
+    {
+        point_2d origin = point_at(100.0, 100.0);
+        vector_2d heading = vector_to(-1.0, 0.0);
+        circle c = circle_at(100.0, 100.0, 50.0);
+        point_2d hit_point = point_at(0.0, 0.0);
+        double hit_distance = 0.0;
+
+        // Ray at circle center, aimed left
+        REQUIRE(circle_perimeter_ray_intersection(origin, heading, c, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+
+        // Ray at circle center, aimed right
+        heading = vector_to(1.0, 0.0);
+        REQUIRE(circle_perimeter_ray_intersection(origin, heading, c, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+
+        // Ray at circle center, aimed up
+        heading = vector_to(0.0, -1.0);
+        REQUIRE(circle_perimeter_ray_intersection(origin, heading, c, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+
+        // Ray at circle center, aimed down
+        heading = vector_to(0.0, 1.0);
+        REQUIRE(circle_perimeter_ray_intersection(origin, heading, c, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+
+        // Ray at circle center, aimed diagonally down-right
+        heading = vector_to(1.0, 1.0);
+        REQUIRE(circle_perimeter_ray_intersection(origin, heading, c, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(100.0 + 50.0 / sqrt(2.0)).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(100.0 + 50.0 / sqrt(2.0)).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+
+        // Ray outside circle, aimed left at it
+        origin = point_at(155.0, 100.0);
+        heading = vector_to(-1.0, 0.0);
+        REQUIRE(circle_perimeter_ray_intersection(origin, heading, c, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+
+        // Ray outside circle, aimed diagonally down-right at it
+        origin = point_at(0.0, 0.0);
+        heading = vector_to(1.0, 1.0);
+        REQUIRE(circle_perimeter_ray_intersection(origin, heading, c, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(100.0 - 50.0 / sqrt(2.0)).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(100.0 - 50.0 / sqrt(2.0)).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(100.0 * sqrt(2.0) - 50.0).margin(__FLT_EPSILON__));
+
+        // Ray outside circle, aimed left away from it
+        origin = point_at(0.0, 0.0);
+        heading = vector_to(-1.0, 0.0);
+        hit_point = point_at(-1000.0, -1000.0);
+        hit_distance = -1000.0;
+        REQUIRE_FALSE(circle_perimeter_ray_intersection(origin, heading, c, hit_point, hit_distance));
+        REQUIRE(hit_point.x == -1000.0);
+        REQUIRE(hit_point.y == -1000.0);
+        REQUIRE(hit_distance == -1000.0);
+    }
     SECTION("can calculate closest point on circle")
     {
         circle c = circle_at(100.0, 100.0, 50.0);
@@ -497,6 +604,74 @@ TEST_CASE("can perform rectangle geometry", "[rectangle]")
         REQUIRE(r.width == 100.0);
         REQUIRE(r.height == 100.0);
     }
+    SECTION("can detect rectangle perimeter ray intersection")
+    {
+        rectangle r = rectangle_from(100.0, 100.0, 100.0, 100.0);
+        point_2d origin = point_at(150.0, 150.0);
+        vector_2d heading = vector_to(-1.0, 0.0);
+        point_2d hit_point = point_at(0.0, 0.0);
+        double hit_distance = 0.0;
+
+        // Ray at rect center, aimed at left edge
+        REQUIRE(rectangle_perimeter_ray_intersection(origin, heading, r, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+
+        // Ray at rect center, aimed at right edge
+        heading = vector_to(1.0, 0.0);
+        REQUIRE(rectangle_perimeter_ray_intersection(origin, heading, r, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+
+        // Ray at rect center, aimed at top edge
+        heading = vector_to(0.0, -1.0);
+        REQUIRE(rectangle_perimeter_ray_intersection(origin, heading, r, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+
+        // Ray at rect center, aimed at bottom edge
+        heading = vector_to(0.0, 1.0);
+        REQUIRE(rectangle_perimeter_ray_intersection(origin, heading, r, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+
+        // Ray at rect center, aimed diagonally down-right
+        heading = vector_to(1.0, 1.0);
+        REQUIRE(rectangle_perimeter_ray_intersection(origin, heading, r, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50 * sqrt(2)).margin(__FLT_EPSILON__));
+
+        // Ray outside rect, aimed left at it
+        origin = point_at(205.0, 150);
+        heading = vector_to(-1.0, 0.0);
+        REQUIRE(rectangle_perimeter_ray_intersection(origin, heading, r, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+
+        // Ray outside rect, aimed diagonally down-right at it
+        origin = point_at(0.0, 0.0);
+        heading = vector_to(1.0, 1.0);
+        REQUIRE(rectangle_perimeter_ray_intersection(origin, heading, r, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(100.0 * sqrt(2.0)).margin(__FLT_EPSILON__));
+
+        // Ray outside rect, aimed left away from it
+        origin = point_at(0.0, 0.0);
+        heading = vector_to(-1.0, 0.0);
+        hit_point = point_at(-1000.0, -1000.0);
+        hit_distance = -1000.0;
+        REQUIRE_FALSE(rectangle_perimeter_ray_intersection(origin, heading, r, hit_point, hit_distance));
+        REQUIRE(hit_point.x == -1000.0);
+        REQUIRE(hit_point.y == -1000.0);
+        REQUIRE(hit_distance == -1000.0);
+    }
     SECTION("can calculate intersection")
     {
         rectangle r1 = rectangle_from(100.0, 100.0, 200.0, 200.0);
@@ -594,6 +769,74 @@ TEST_CASE("can perform triangle geometry", "[triangle]")
         REQUIRE(t.points[2].x == 100.0);
         REQUIRE(t.points[2].y == 200.0);
     }
+    SECTION("can detect triangle perimeter ray intersection")
+    {
+        triangle t = triangle_from(point_at(0.0, 0.0), point_at(100.0, 0.0), point_at(0.0, 100.0));
+        point_2d origin = point_at(5.0, 5.0);
+        vector_2d heading = vector_to(-1.0, 0.0);
+        point_2d hit_point = point_at(0.0, 0.0);
+        double hit_distance = 0.0;
+
+        // Ray inside triangle, aimed left
+        REQUIRE(triangle_perimeter_ray_intersection(origin, heading, t, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(0.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+
+        // Ray inside triangle, aimed right
+        heading = vector_to(1.0, 0.0);
+        REQUIRE(triangle_perimeter_ray_intersection(origin, heading, t, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(95.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(90.0).margin(__FLT_EPSILON__));
+
+        // Ray inside triangle, aimed up
+        heading = vector_to(0.0, -1.0);
+        REQUIRE(triangle_perimeter_ray_intersection(origin, heading, t, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(0.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+
+        // Ray inside triangle, aimed down
+        heading = vector_to(0.0, 1.0);
+        REQUIRE(triangle_perimeter_ray_intersection(origin, heading, t, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(95.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(90.0).margin(__FLT_EPSILON__));
+
+        // Ray inside triangle, aimed diagonally down-right
+        heading = vector_to(1.0, 1.0);
+        REQUIRE(triangle_perimeter_ray_intersection(origin, heading, t, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(45.0 * sqrt(2.0)).margin(__FLT_EPSILON__));
+
+        // Ray outside triangle, aimed up at it
+        origin = point_at(5.0, 100.0);
+        heading = vector_to(0.0, -1.0);
+        REQUIRE(triangle_perimeter_ray_intersection(origin, heading, t, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(95.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+
+        // Ray outside triangle, aimed diagonally up-left at it
+        origin = point_at(100.0, 100.0);
+        heading = vector_to(-1.0, -1.0);
+        REQUIRE(triangle_perimeter_ray_intersection(origin, heading, t, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0 * sqrt(2.0)).margin(__FLT_EPSILON__));
+
+        // Ray outside triangle, aimed right away from it
+        origin = point_at(100.0, 100.0);
+        heading = vector_to(1.0, 0.0);
+        hit_point = point_at(-1000.0, -1000.0);
+        hit_distance = -1000.0;
+        REQUIRE_FALSE(triangle_perimeter_ray_intersection(origin, heading, t, hit_point, hit_distance));
+        REQUIRE(hit_point.x == -1000.0);
+        REQUIRE(hit_point.y == -1000.0);
+        REQUIRE(hit_distance == -1000.0);
+    }
     SECTION("can detect triangle-rectangle intersection")
     {
         triangle t = triangle_from(point_at(0.0, 0.0), point_at(200.0, 0.0), point_at(100.0, 200.0));
@@ -670,6 +913,46 @@ TEST_CASE("can perform line geometry", "[line]")
         line l = line_from(100.0, 100.0, 200.0, 200.0);
         REQUIRE(line_length(l) == Catch::Detail::Approx(100.0f * sqrtf(2.0f)).margin(__FLT_EPSILON__));
     }
+    SECTION("can detect line ray intersection")
+    {
+        line l = line_from(point_at(100.0, 100.0), point_at(200.0, 100.0));
+        point_2d origin = point_at(150.0, 105.0);
+        vector_2d heading = vector_to(0.0, -1.0);
+        point_2d hit_point = point_at(0.0, 0.0);
+        double hit_distance = 0.0;
+
+        // Ray aiming up at line midpoint
+        REQUIRE(line_ray_intersection(origin, heading, l, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+
+        // Ray aiming up at line boundary
+        origin = point_at(200.0, 105.0);
+        heading = vector_to(0.0, -1.0);
+        REQUIRE(line_ray_intersection(origin, heading, l, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+
+        // Ray aiming diagonally down-right at line
+        origin = point_at(0.0, 0.0);
+        heading = vector_to(1.0, 1.0);
+        REQUIRE(line_ray_intersection(origin, heading, l, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(100.0 * sqrt(2)).margin(__FLT_EPSILON__));
+
+        // Ray aiming left away from line
+        origin = point_at(0.0, 0.0);
+        heading = vector_to(-1.0, 0.0);
+        hit_point = point_at(-1000.0, -1000.0);
+        hit_distance = -1000.0;
+        REQUIRE_FALSE(line_ray_intersection(origin, heading, l, hit_point, hit_distance));
+        REQUIRE(hit_point.x == -1000.0);
+        REQUIRE(hit_point.y == -1000.0);
+        REQUIRE(hit_distance == -1000.0);
+    }
     SECTION("can calculate lines from triangle")
     {
         triangle t = triangle_from(point_at(0.0, 0.0), point_at(200.0, 0.0), point_at(100.0, 200.0));
@@ -709,6 +992,32 @@ TEST_CASE("can perform line geometry", "[line]")
         REQUIRE(lines[3].start_point.y == 300.0);
         REQUIRE(lines[3].end_point.x == 300.0);
         REQUIRE(lines[3].end_point.y == 300.0);
+    }
+    SECTION("can calculate lines from quad")
+    {
+        quad q = quad_from(point_at(100.0, 100.0), point_at(200.0, 100.0), point_at(100.0, 200.0), point_at(200.0, 200.0));
+        std::vector<line> lines = lines_from(q);
+        REQUIRE(lines.size() == 4);
+        // TOP EDGE (100.0, 100.0) -> (200.0, 100.0)
+        REQUIRE(lines[0].start_point.x == 100.0);
+        REQUIRE(lines[0].start_point.y == 100.0);
+        REQUIRE(lines[0].end_point.x == 200.0);
+        REQUIRE(lines[0].end_point.y == 100.0);
+        // RIGHT EDGE (200.0, 100.0) -> (200.0, 200.0)
+        REQUIRE(lines[1].start_point.x == 200.0);
+        REQUIRE(lines[1].start_point.y == 100.0);
+        REQUIRE(lines[1].end_point.x == 200.0);
+        REQUIRE(lines[1].end_point.y == 200.0);
+        // BOTTOM EDGE (100.0, 200.0) -> (200.0, 200.0)
+        REQUIRE(lines[2].start_point.x == 100.0);
+        REQUIRE(lines[2].start_point.y == 200.0);
+        REQUIRE(lines[2].end_point.x == 200.0);
+        REQUIRE(lines[2].end_point.y == 200.0);
+        // LEFT EDGE (100.0, 100.0) -> (100.0, 200.0)
+        REQUIRE(lines[3].start_point.x == 100.0);
+        REQUIRE(lines[3].start_point.y == 100.0);
+        REQUIRE(lines[3].end_point.x == 100.0);
+        REQUIRE(lines[3].end_point.y == 200.0);
     }
     SECTION("can calculate line intersection point")
     {
@@ -925,6 +1234,74 @@ TEST_CASE("can perform quad geometry", "[quad]")
         REQUIRE(q.points[2].y == 98.0);
         REQUIRE(q.points[3].x == 97.0);
         REQUIRE(q.points[3].y == 97.0);
+    }
+    SECTION("can detect quad perimeter ray intersection")
+    {
+        quad q = quad_from(point_at(100.0, 100.0), point_at(200.0, 100.0), point_at(100.0, 200.0), point_at(200.0, 200.0));
+        point_2d origin = point_at(150.0, 150.0);
+        vector_2d heading = vector_to(-1.0, 0.0);
+        point_2d hit_point = point_at(0.0, 0.0);
+        double hit_distance = 0.0;
+
+        // Ray at quad center, aimed left
+        REQUIRE(quad_perimeter_ray_intersection(origin, heading, q, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+
+        // Ray at quad center, aimed right
+        heading = vector_to(1.0, 0.0);
+        REQUIRE(quad_perimeter_ray_intersection(origin, heading, q, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+
+        // Ray at quad center, aimed up
+        heading = vector_to(0.0, -1.0);
+        REQUIRE(quad_perimeter_ray_intersection(origin, heading, q, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+
+        // Ray at quad center, aimed down
+        heading = vector_to(0.0, 1.0);
+        REQUIRE(quad_perimeter_ray_intersection(origin, heading, q, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+
+        // Ray at quad center, aimed diagonally down-right
+        heading = vector_to(1.0, 1.0);
+        REQUIRE(quad_perimeter_ray_intersection(origin, heading, q, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50 * sqrt(2)).margin(__FLT_EPSILON__));
+
+        // Ray outside quad, aimed left at it
+        origin = point_at(205.0, 150);
+        heading = vector_to(-1.0, 0.0);
+        REQUIRE(quad_perimeter_ray_intersection(origin, heading, q, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+
+        // Ray outside quad, aimed diagonally down-right at it
+        origin = point_at(0.0, 0.0);
+        heading = vector_to(1.0, 1.0);
+        REQUIRE(quad_perimeter_ray_intersection(origin, heading, q, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(100.0 * sqrt(2.0)).margin(__FLT_EPSILON__));
+
+        // Ray outside quad, aimed left away from it
+        origin = point_at(0.0, 0.0);
+        heading = vector_to(-1.0, 0.0);
+        hit_point = point_at(-1000.0, -1000.0);
+        hit_distance = -1000.0;
+        REQUIRE_FALSE(quad_perimeter_ray_intersection(origin, heading, q, hit_point, hit_distance));
+        REQUIRE(hit_point.x == -1000.0);
+        REQUIRE(hit_point.y == -1000.0);
+        REQUIRE(hit_distance == -1000.0);
     }
     SECTION("can detect quad intersection")
     {

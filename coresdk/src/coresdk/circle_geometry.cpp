@@ -133,6 +133,57 @@ namespace splashkit_lib
         return true;
     }
 
+    float ray_circle_perimeter_intersect_distance(const point_2d &ray_origin, const vector_2d &ray_heading, const circle &c)
+    {
+        vector_2d to_circle, unit_heading;
+        float length, v, d_sq, d;
+
+        unit_heading = unit_vector(ray_heading);
+        to_circle = vector_point_to_point(ray_origin, c.center);
+        length = vector_magnitude(to_circle);
+
+        v = dot_product(to_circle, unit_heading);
+        d_sq = c.radius*c.radius - (length*length - v*v);
+
+        if (d_sq < 0.0)
+            return -1.0;
+
+        d = sqrt(d_sq);
+        if ((v - d) >= 0.0)
+            return (v - d);
+        else if ((v + d) >= 0.0)
+            return (v + d);
+
+        return -1.0;
+    }
+
+    bool circle_perimeter_ray_intersection(const point_2d &origin, const vector_2d &heading, const circle &circ)
+    {
+        point_2d hit_point;
+        double hit_distance;
+        return circle_perimeter_ray_intersection(origin, heading, circ, hit_point, hit_distance);
+    }
+
+    bool circle_perimeter_ray_intersection(const point_2d &origin, const vector_2d &heading, const circle &circ, point_2d &hit_point, double &hit_distance)
+    {
+        vector_2d unit_heading = unit_vector(heading);
+
+        if (vector_magnitude_squared(unit_heading) < __DBL_EPSILON__)
+        {
+            return false;
+        }
+
+        float distance = ray_circle_perimeter_intersect_distance(origin, unit_heading, circ);
+        if (distance < 0.0f)
+        {
+            return false;
+        }
+
+        hit_distance = static_cast<double>(distance);
+        hit_point = point_offset_by(origin, vector_multiply(unit_heading, hit_distance));
+        return true;
+    }
+
     bool circles_intersect(circle c1, circle c2)
     {
         return point_point_distance(c1.center, c2.center) < c1.radius + c2.radius;
