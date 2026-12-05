@@ -1481,7 +1481,9 @@ namespace splashkit_lib
 
     void _call_for_all_sprites(vector<void *> &sprites, sprite_function *fn)
     {
-        for(void *s : sprites)
+        // use a local copy so changes to the sprite pack do not effect loop
+        vector<void *> local_copy = sprites;
+        for(void *s : local_copy)
         {
             fn(s);
         }
