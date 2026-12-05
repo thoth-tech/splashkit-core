@@ -1481,7 +1481,9 @@ namespace splashkit_lib
 
     void _call_for_all_sprites(vector<void *> &sprites, sprite_function *fn)
     {
-        for(void *s : sprites)
+        // use a local copy so changes to the sprite pack do not effect loop
+        vector<void *> local_copy = sprites;
+        for(void *s : local_copy)
         {
             fn(s);
         }
@@ -1557,9 +1559,8 @@ namespace splashkit_lib
     {
         if  (not has_sprite_pack(name)) return;
 
-        // TODO: Temporarily do not call due to 70c30d4
-        vector<void *> &pack = _sprite_packs[name];
-        _call_for_all_sprites(pack, &_free_sprite);
+        _call_for_all_sprites(_sprite_packs[name], &_free_sprite);
+
         if (name == _current_pack)
         {
             _current_pack = INITIAL_PACK_NAME;
