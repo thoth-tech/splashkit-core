@@ -1559,8 +1559,8 @@ namespace splashkit_lib
     {
         if  (not has_sprite_pack(name)) return;
 
-        vector<void *> &pack = _sprite_packs[name];
-        _call_for_all_sprites(pack, &_free_sprite);
+        _call_for_all_sprites(_sprite_packs[name], &_free_sprite);
+
         if (name == _current_pack)
         {
             _current_pack = INITIAL_PACK_NAME;
