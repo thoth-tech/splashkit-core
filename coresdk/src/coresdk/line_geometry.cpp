@@ -40,6 +40,53 @@ namespace splashkit_lib
         return { {0,0}, {static_cast<float>(v.x), static_cast<float>(v.y)} };
     }
 
+    bool line_ray_intersection(const point_2d &origin, const vector_2d &heading, const line &l)
+    {
+        point_2d hit_point;
+        double hit_distance;
+        return line_ray_intersection(origin, heading, l, hit_point, hit_distance);
+    }
+
+    bool line_ray_intersection(const point_2d &origin, const vector_2d &heading, const line &l, point_2d &hit_point, double &hit_distance)
+    {
+        vector_2d unit_heading = unit_vector(heading);
+        if (vector_magnitude_squared(unit_heading) < __DBL_EPSILON__)
+        {
+            return false;
+        }
+
+        vector_2d edge_vector = vector_point_to_point(l.start_point, l.end_point);
+        vector_2d origin_to_edge = vector_point_to_point(origin, l.start_point);
+
+        double cross_ray_and_edge = (unit_heading.x * edge_vector.y) - (unit_heading.y * edge_vector.x);
+        if (std::fabs(cross_ray_and_edge) < __DBL_EPSILON__)
+        {
+            return false;
+        }
+
+        double ray_parameter = ((origin_to_edge.x * edge_vector.y) - (origin_to_edge.y * edge_vector.x)) / cross_ray_and_edge;
+        double edge_parameter = ((origin_to_edge.x * unit_heading.y) - (origin_to_edge.y * unit_heading.x)) / cross_ray_and_edge;
+
+        if (ray_parameter >= 0.0 && edge_parameter >= 0.0 && edge_parameter <= 1.0)
+        {
+            hit_distance = ray_parameter;
+            hit_point = point_offset_by(origin, vector_multiply(unit_heading, ray_parameter));
+            return true;
+        }
+
+        // Provides some wiggle room so decimal rounding errors don't falsely count a corner hit as a miss
+        const double eps = 1e-9;
+        if (ray_parameter < -eps || edge_parameter < -eps || edge_parameter > 1.0 + eps)
+            return false;
+
+        if (ray_parameter < 0.0)
+            ray_parameter = 0.0;
+
+        hit_distance = ray_parameter;
+        hit_point = point_offset_by(origin, vector_multiply(unit_heading, ray_parameter));
+        return true;
+    }
+
     bool line_intersection_point(const line &line1, const line &line2, point_2d &pt)
     {
         // convert lines to the eqn
@@ -149,6 +196,16 @@ namespace splashkit_lib
         result.push_back(line_from(rect.x, rect.y, rect.x, rect.y + rect.height));
         result.push_back(line_from(rect.x + rect.width, rect.y, rect.x + rect.width, rect.y + rect.height));
         result.push_back(line_from(rect.x, rect.y + rect.height, rect.x + rect.width, rect.y + rect.height));
+        return result;
+    }
+
+    vector<line> lines_from(const quad &q)
+    {
+        vector<line> result;
+        result.push_back(line_from(q.points[0], q.points[1]));
+        result.push_back(line_from(q.points[1], q.points[3]));
+        result.push_back(line_from(q.points[2], q.points[3]));
+        result.push_back(line_from(q.points[0], q.points[2]));
         return result;
     }
 

@@ -151,6 +151,19 @@ namespace splashkit_lib
     float ray_circle_intersect_distance(const point_2d &ray_origin, const vector_2d &ray_heading, const circle &c);
 
     /**
+     * Calculates the distance from a ray cast from a point to the perimeter of a given circle. Unlike `ray_circle_intersect_distance`
+     * which returns a negative distance if `ray_origin` is contained within the circle, the positive distance to the ray's intersection point
+     * is returned.
+     *
+     * @param  ray_origin  The origin of the ray
+     * @param  ray_heading The direction of the ray
+     * @param  c           The circle being tested
+     * @return             -1 if the ray does not hit the circle's perimeter, otherwise the
+     *                     distance from the origin to the circle bounds.
+     */
+    float ray_circle_perimeter_intersect_distance(const point_2d &ray_origin, const vector_2d &ray_heading, const circle &c);
+
+    /**
      * Detects if a ray intersects a circle.
      * 
      * @param origin        The starting point of the ray
@@ -178,6 +191,36 @@ namespace splashkit_lib
      * @attribute suffix    with_hit_point_and_distance
      */
     bool circle_ray_intersection(const point_2d &origin, const vector_2d &heading, const circle &circ, point_2d &hit_point, double &hit_distance);
+
+    /**
+     * Detects if a ray intersects the perimeter of a circle.
+     *
+     * @param origin        The starting point of the ray
+     * @param heading       The direction of the ray as a vector
+     * @param circ          The circle to check for intersection
+     * @returns             True if the ray intersects the circle's perimeter, false otherwise
+     */
+    bool circle_perimeter_ray_intersection(const point_2d &origin, const vector_2d &heading, const circle &circ);
+
+    /**
+     * Detects if a ray intersects the perimeter of a circle. If an intersection is found, the
+     * `hit_point` and `hit_distance` are set to the point of intersection and the distance from the ray's
+     * origin to the intersection point. Unlike `circle_ray_intersection`, if the ray's `origin` is
+     * contained within the circle, `hit_point` and `hit_distance` are set to the point of intersection and
+     * distance from ray's origin to intersection point, instead of origin and 0, respectively. If no intersection
+     * is found, `hit_point` and `hit_distance` are not modified.
+     *
+     * @param origin        The starting point of the ray
+     * @param heading       The direction of the ray as a vector
+     * @param circ          The circle to check for intersection
+     * @param hit_point     The point to set to where the ray intersects the circle
+     * @param hit_distance  The double to set to the distance from the ray's origin to
+     *                      the intersection point
+     * @returns             True if the ray intersects the circle's perimeter, false otherwise
+     *
+     * @attribute suffix    with_hit_point_and_distance
+     */
+    bool circle_perimeter_ray_intersection(const point_2d &origin, const vector_2d &heading, const circle &circ, point_2d &hit_point, double &hit_distance);
 
     /**
      *  Returns the circle radius.

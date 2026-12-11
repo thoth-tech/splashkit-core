@@ -276,6 +276,43 @@ namespace splashkit_lib
         return true;
     }
 
+    bool rectangle_perimeter_ray_intersection(const point_2d &origin, const vector_2d &heading, const rectangle &rect)
+    {
+        point_2d hit_point;
+        double hit_distance;
+        return rectangle_perimeter_ray_intersection(origin, heading, rect, hit_point, hit_distance);
+    }
+
+    bool rectangle_perimeter_ray_intersection(const point_2d &origin, const vector_2d &heading, const rectangle &rect, point_2d &hit_point, double &hit_distance)
+    {
+        vector_2d unit_heading = unit_vector(heading);
+
+        if (vector_magnitude_squared(unit_heading) < __DBL_EPSILON__)
+        {
+            return false;
+        }
+
+        vector<line> edges = lines_from(rect);
+
+        bool has_collision = false;
+        double closest_distance = __DBL_MAX__;
+
+        for (size_t i = 0; i < edges.size(); ++i)
+        {
+            point_2d p;
+            double d;
+            if (line_ray_intersection(origin, heading, edges[i], p, d) && d < closest_distance)
+            {
+                closest_distance = d;
+                hit_point = p;
+                hit_distance = d;
+                has_collision = true;
+            }
+        }
+
+        return has_collision;
+    }
+
     bool rectangle_circle_intersect(const rectangle &rect, const circle &c)
     {
         if (point_in_rectangle(c.center, rect))

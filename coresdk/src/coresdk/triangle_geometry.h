@@ -85,6 +85,37 @@ namespace splashkit_lib
     bool triangle_ray_intersection(const point_2d &origin, const vector_2d &heading, const triangle &tri, point_2d &hit_point, double &hit_distance);
 
     /**
+     * Detects if a ray intersects the perimeter of a triangle.
+     *
+     * @param origin        The starting point of the ray
+     * @param heading       The direction of the ray as a vector
+     * @param tri           The triangle to check for intersection
+     * @returns             True if the ray intersects the triangle's perimeter, false otherwise
+     */
+    bool triangle_perimeter_ray_intersection(const point_2d &origin, const vector_2d &heading, const triangle &tri);
+
+    /**
+     * Detects if a ray intersects the perimeter of a triangle. If an intersection is found, the
+     * `hit_point` and `hit_distance` are set to the point of intersection and the distance from the ray's
+     * origin to the intersection point. Unlike `triangle_ray_intersection`, if the ray's `origin` is
+     * contained within the triangle, `hit_point` and `hit_distance` are set to the point of intersection and
+     * distance from ray's origin to intersection point, instead of origin and 0, respectively. If no intersection
+     * is found, `hit_point` and `hit_distance` are not modified.
+     *
+     *
+     * @param origin        The starting point of the ray
+     * @param heading       The direction of the ray as a vector
+     * @param tri           The triangle to check for intersection
+     * @param hit_point     The point to set to where the ray intersects the triangle
+     * @param hit_distance  The double to set to the distance from the ray's origin to
+     *                      the intersection point
+     * @returns             True if the ray intersects the triangle's perimeter, false otherwise
+     *
+     * @attribute suffix    with_hit_point_and_distance
+     */
+    bool triangle_perimeter_ray_intersection(const point_2d &origin, const vector_2d &heading, const triangle &tri, point_2d &hit_point, double &hit_distance);
+
+    /**
      * Returns true if the two triangles intersect.
      *
      * @param  t1 The first triangle
