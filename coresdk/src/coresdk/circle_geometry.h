@@ -151,7 +151,9 @@ namespace splashkit_lib
     float ray_circle_intersect_distance(const point_2d &ray_origin, const vector_2d &ray_heading, const circle &c);
 
     /**
-     * Calculates the distance from a ray cast from a point to the perimeter of a given circle.
+     * Calculates the distance from a ray cast from a point to the perimeter of a given circle. Unlike `ray_circle_intersect_distance`
+     * which returns a negative distance if `ray_origin` is contained within the circle, the positive distance to the ray's intersection point
+     * is returned.
      *
      * @param  ray_origin  The origin of the ray
      * @param  ray_heading The direction of the ray
