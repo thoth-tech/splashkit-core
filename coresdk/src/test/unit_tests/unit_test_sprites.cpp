@@ -696,6 +696,26 @@ TEST_CASE("sprite pack functions can be used", "[sprite]")
         free_sprite(sprt);
         free_sprite(sprt2);
     }
+    SECTION("can free sprite pack")
+    {
+		create_sprite_pack("test_free_pack");
+        select_sprite_pack("test_free_pack");
+        for (int i = 0; i < 3; i++)
+        {
+            create_sprite("s" + std::to_string(i), background_bmp);
+        }
+        free_sprite_pack("test_free_pack");
+		REQUIRE_FALSE(has_sprite_pack("test_free_pack"));
+        int remaining = 0;
+        for (int i = 0; i < 3; i++)
+        {
+            if (has_sprite("s" + std::to_string(i))) 
+			{
+				remaining++;
+			}
+        }
+		REQUIRE(remaining == 0);
+	}
 }
 void test_sprite_arrived_event(void *s, int evt)
 {
