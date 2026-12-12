@@ -8,34 +8,52 @@
 
 #include "window_manager.h"
 #include "graphics.h"
+#include "graphics_internal.h"
 #include "input.h"
 #include "color.h"
 #include "random.h"
 #include "text.h"
+#include "test_main.h"
 #include "utils.h"
 
 #include <iostream>
 using namespace std;
 using namespace splashkit_lib;
 
-void test_drawing_on_new_window()
+static void save_test_bitmap(bitmap image, const string &basename, const string &description)
+{
+    string saved_path;
+    detail::save_bitmap(image, basename, &saved_path);
+    if (saved_path.empty())
+    {
+        cout << "Could not save " << description << endl;
+        return;
+    }
+
+    cout << "Saved " << description << " to '" << saved_path << "'" << endl;
+}
+
+void test_drawing_on_new_window(const string &image_prefix)
 {
     bitmap user_image;
 
     user_image = create_bitmap ("user_image", 20, 20);
-    save_bitmap(user_image, "0");
+    save_test_bitmap(user_image, image_prefix + "new-bitmap", "new 20x20 bitmap before drawing");
     clear_bitmap (user_image, COLOR_BRIGHT_GREEN);
-    save_bitmap(user_image, "1");
+    save_test_bitmap(user_image, image_prefix + "bright-green", "bitmap cleared to bright green");
     fill_rectangle_on_bitmap (user_image, COLOR_BLACK, 0, 0, 10, 10);
-    save_bitmap(user_image, "2");
+    save_test_bitmap(user_image, image_prefix + "black-top-left",
+                     "bright-green bitmap with a black square in the top-left corner");
 
     window my_window = open_window ("Black TL+BR", 200, 200);
     clear_window (my_window, COLOR_WHITE);
     fill_rectangle_on_bitmap (user_image, COLOR_BLACK, 10, 10, 10, 10);
-    save_bitmap(user_image, "3");
+    save_test_bitmap(user_image, image_prefix + "black-corners",
+                     "bitmap with black squares in the top-left and bottom-right corners");
 
     draw_bitmap_on_window (my_window, user_image, 0, 0);
-    save_bitmap(user_image, "4");
+    save_test_bitmap(user_image, image_prefix + "black-corners-after-window-draw",
+                     "same black-corner bitmap after drawing it onto the window");
     refresh_window(my_window);
     
     bitmap user_image1;
@@ -46,7 +64,8 @@ void test_drawing_on_new_window()
     fill_rectangle_on_bitmap (user_image1, COLOR_BRIGHT_GREEN, 0, 10, 10, 10);
     
     draw_bitmap_on_window (my_window, user_image1, 30, 0);
-    save_bitmap(user_image, "4");
+    save_test_bitmap(user_image1, image_prefix + "green-corners",
+                     "black bitmap with bright-green squares in the top-right and bottom-left corners");
     
     // Get pixel from bitmap
     color bitmap_clr0 = get_pixel(user_image1, 0, 0);
@@ -63,7 +82,7 @@ void test_drawing_on_new_window()
     free_bitmap(user_image);
 }
 
-void test_clipping(window w1)
+void test_clipping(window w1, const string &image_prefix)
 {
     clear_window(w1, COLOR_WHITE_SMOKE);
     draw_text("White Smoke Bottom Right", COLOR_BLACK, 10, 280);
@@ -108,13 +127,15 @@ void test_clipping(window w1)
     clear_window(w1, COLOR_SILVER);
     draw_text("B > G > R from top left of bmp", COLOR_BLACK, 10, 10);
     draw_bitmap(bmp, 100, 100);
-    save_bitmap(bmp, "bmp");
+    save_test_bitmap(bmp, image_prefix + "clipping",
+                     "clipping test bitmap with blue, green and red regions and gold bars");
     refresh_screen();
     delay(3000);
 }
 
-void run_graphics_test()
+void run_graphics_test(int test_number)
 {
+    const string image_prefix = test_image_prefix(test_number);
     cout << "Checking the number of displays and their details" << endl;
     cout << "There are " << number_of_displays() << " displays" << endl;
     cout << "------------------------" << endl;
@@ -124,16 +145,16 @@ void run_graphics_test()
         display d = display_details(i);
         cout << "Display " << i << endl;
         cout << "  name: " << display_name(d) << endl;
-        cout << "     @: " << display_x(d) << "," << display_y(d) << endl;
-        cout << "     s: " << display_width(d) << "x" << display_height(d) << endl;
+        cout << "  position: " << display_x(d) << "," << display_y(d) << endl;
+        cout << "  size: " << display_width(d) << "x" << display_height(d) << endl;
         cout << "------------------------" << endl;
     }
     
-    test_drawing_on_new_window();
+    test_drawing_on_new_window(image_prefix);
     
     window w1 = open_window("Testing Graphics", 300, 300);
     
-    test_clipping(w1);
+    test_clipping(w1, image_prefix);
 
     // Open a second window next to the first for testing on_window functions
     point_2d w1_pos = window_position(w1);

@@ -4,11 +4,16 @@
 
 #include "catch.hpp"
 
+#include "bundles.h"
 #include "types.h"
 #include "graphics.h"
 #include "resources.h"
+#include "web_client.h"
 
+#include "loopback_file_server.h"
 #include "logging_handling.h"
+
+#include <memory>
 
 using namespace splashkit_lib;
 
@@ -55,6 +60,57 @@ TEST_CASE("can detect non-existent bitmap")
     
     REQUIRE(no_bmp == nullptr);
     REQUIRE(has_bitmap("non_existent") == false);
+}
+
+TEST_CASE("can download a bitmap over loopback", "[bitmap][download_bitmap]")
+{
+    const auto server = start_loopback_file_server(path_to_resources(IMAGE_RESOURCE));
+    const string name = "loopback_bitmap_download";
+    using bitmap_handle = std::unique_ptr<_bitmap_data, decltype(&free_bitmap)>;
+
+    SECTION("downloads and decodes a bundled PNG")
+    {
+        const bitmap_handle image(download_bitmap(name, "http://127.0.0.1/frog.png", server.port), free_bitmap);
+        REQUIRE(image);
+        CHECK(bitmap_width(image.get()) == FROG_WIDTH);
+        CHECK(bitmap_height(image.get()) == FROG_HEIGHT);
+        CHECK(bitmap_named(name) == image.get());
+    }
+
+    SECTION("an HTTP 404 leaves no loaded bitmap")
+    {
+        disable_logging(WARNING);
+        const bitmap_handle image(download_bitmap(name, "http://127.0.0.1/sktest-missing-image.png", server.port), free_bitmap);
+        enable_logging(WARNING);
+        CHECK(image == nullptr);
+        CHECK_FALSE(has_bitmap(name));
+    }
+}
+
+TEST_CASE("freeing a resource bundle releases its bitmaps", "[bundles]")
+{
+    load_resource_bundle("bitmap_bundle", "bitmap_bundle.txt");
+    CHECK(has_bitmap("bundle_frog"));
+    CHECK(has_bitmap("ufo"));
+
+    free_resource_bundle("bitmap_bundle");
+    CHECK_FALSE(has_bitmap("bundle_frog"));
+    CHECK_FALSE(has_bitmap("ufo"));
+}
+
+TEST_CASE("freeing a resource bundle preserves an already loaded bitmap", "[bundles]")
+{
+    bitmap ufo = load_bitmap("ufo", "ufo.png");
+    REQUIRE(ufo != nullptr);
+
+    load_resource_bundle("bitmap_bundle", "bitmap_bundle.txt");
+    CHECK(has_bitmap("bundle_frog"));
+
+    free_resource_bundle("bitmap_bundle");
+    CHECK_FALSE(has_bitmap("bundle_frog"));
+    REQUIRE(has_bitmap("ufo"));
+    CHECK(bitmap_named("ufo") == ufo);
+    free_bitmap(ufo);
 }
 
 TEST_CASE("can load and free multiple bitmaps")
