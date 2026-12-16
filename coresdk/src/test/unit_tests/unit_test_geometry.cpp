@@ -777,6 +777,46 @@ TEST_CASE("can perform line geometry", "[line]")
         line l = line_from(100.0, 100.0, 200.0, 200.0);
         REQUIRE(line_length(l) == Catch::Detail::Approx(100.0f * sqrtf(2.0f)).margin(__FLT_EPSILON__));
     }
+    SECTION("can detect line ray intersection")
+    {
+        line l = line_from(point_at(100.0, 100.0), point_at(200.0, 100.0));
+        point_2d origin = point_at(150.0, 105.0);
+        vector_2d heading = vector_to(0.0, -1.0);
+        point_2d hit_point = point_at(0.0, 0.0);
+        double hit_distance = 0.0;
+
+        // Ray aiming up at line midpoint
+        REQUIRE(line_ray_intersection(origin, heading, l, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+
+        // Ray aiming up at line boundary
+        origin = point_at(200.0, 105.0);
+        heading = vector_to(0.0, -1.0);
+        REQUIRE(line_ray_intersection(origin, heading, l, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+
+        // Ray aiming diagonally down-right at line
+        origin = point_at(0.0, 0.0);
+        heading = vector_to(1.0, 1.0);
+        REQUIRE(line_ray_intersection(origin, heading, l, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(100.0 * sqrt(2)).margin(__FLT_EPSILON__));
+
+        // Ray aiming left away from line
+        origin = point_at(0.0, 0.0);
+        heading = vector_to(-1.0, 0.0);
+        hit_point = point_at(-1000.0, -1000.0);
+        hit_distance = -1000.0;
+        REQUIRE_FALSE(line_ray_intersection(origin, heading, l, hit_point, hit_distance));
+        REQUIRE(hit_point.x == -1000.0);
+        REQUIRE(hit_point.y == -1000.0);
+        REQUIRE(hit_distance == -1000.0);
+    }
     SECTION("can calculate lines from triangle")
     {
         triangle t = triangle_from(point_at(0.0, 0.0), point_at(200.0, 0.0), point_at(100.0, 200.0));
