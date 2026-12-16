@@ -152,6 +152,16 @@ namespace splashkit_lib
         return result;
     }
 
+    vector<line> lines_from(const quad &q)
+    {
+        vector<line> result;
+        result.push_back(line_from(q.points[0], q.points[1]));
+        result.push_back(line_from(q.points[1], q.points[3]));
+        result.push_back(line_from(q.points[2], q.points[3]));
+        result.push_back(line_from(q.points[0], q.points[2]));
+        return result;
+    }
+
     float line_length(const line &l)
     {
         return sqrt(line_length_squared(l));

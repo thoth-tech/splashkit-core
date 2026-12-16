@@ -817,6 +817,32 @@ TEST_CASE("can perform line geometry", "[line]")
         REQUIRE(lines[3].end_point.x == 300.0);
         REQUIRE(lines[3].end_point.y == 300.0);
     }
+    SECTION("can calculate lines from quad")
+    {
+        quad q = quad_from(point_at(100.0, 100.0), point_at(200.0, 100.0), point_at(100.0, 200.0), point_at(200.0, 200.0));
+        std::vector<line> lines = lines_from(q);
+        REQUIRE(lines.size() == 4);
+        // TOP EDGE (100.0, 100.0) -> (200.0, 100.0)
+        REQUIRE(lines[0].start_point.x == 100.0);
+        REQUIRE(lines[0].start_point.y == 100.0);
+        REQUIRE(lines[0].end_point.x == 200.0);
+        REQUIRE(lines[0].end_point.y == 100.0);
+        // RIGHT EDGE (200.0, 100.0) -> (200.0, 200.0)
+        REQUIRE(lines[1].start_point.x == 200.0);
+        REQUIRE(lines[1].start_point.y == 100.0);
+        REQUIRE(lines[1].end_point.x == 200.0);
+        REQUIRE(lines[1].end_point.y == 200.0);
+        // BOTTOM EDGE (100.0, 200.0) -> (200.0, 200.0)
+        REQUIRE(lines[2].start_point.x == 100.0);
+        REQUIRE(lines[2].start_point.y == 200.0);
+        REQUIRE(lines[2].end_point.x == 200.0);
+        REQUIRE(lines[2].end_point.y == 200.0);
+        // LEFT EDGE (100.0, 100.0) -> (100.0, 200.0)
+        REQUIRE(lines[3].start_point.x == 100.0);
+        REQUIRE(lines[3].start_point.y == 100.0);
+        REQUIRE(lines[3].end_point.x == 100.0);
+        REQUIRE(lines[3].end_point.y == 200.0);
+    }
     SECTION("can calculate line intersection point")
     {
         line l1 = line_from(100.0, 100.0, 200.0, 200.0);

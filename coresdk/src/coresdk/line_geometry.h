@@ -96,6 +96,16 @@ namespace splashkit_lib
     vector<line> lines_from(const rectangle &rect);
 
     /**
+     * Returns an array of lines from a supplied quad.
+     *
+     * @param q The quad to get the lines from
+     * @return  An array containing 4 lines
+     *
+     * @attribute suffix  quad
+     */
+    vector<line> lines_from(const quad &q);
+
+    /**
      * Returns the point at which two lines would intersect. This point may lie
      * past the end of one or both lines.
      *
