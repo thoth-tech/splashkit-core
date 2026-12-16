@@ -134,6 +134,43 @@ namespace splashkit_lib
         return result;
     }
 
+    bool quad_perimeter_ray_intersection(const point_2d &origin, const vector_2d &heading, const quad &q)
+    {
+        point_2d hit_point;
+        double hit_distance;
+        return quad_perimeter_ray_intersection(origin, heading, q, hit_point, hit_distance);
+    }
+
+    bool quad_perimeter_ray_intersection(const point_2d &origin, const vector_2d &heading, const quad &q, point_2d &hit_point, double &hit_distance)
+    {
+        vector_2d unit_heading = unit_vector(heading);
+
+        if (vector_magnitude_squared(unit_heading) < __DBL_EPSILON__)
+        {
+            return false;
+        }
+
+        vector<line> edges = lines_from(q);
+
+        bool has_collision = false;
+        double closest_distance = __DBL_MAX__;
+
+        for (size_t i = 0; i < edges.size(); ++i)
+        {
+            point_2d p;
+            double d;
+            if (line_ray_intersection(origin, heading, edges[i], p, d) && d < closest_distance)
+            {
+                closest_distance = d;
+                hit_point = p;
+                hit_distance = d;
+                has_collision = true;
+            }
+        }
+
+        return has_collision;
+    }
+
     bool quads_intersect(const quad &q1, const quad &q2)
     {
         vector<triangle> q1_triangles = triangles_from(q1);

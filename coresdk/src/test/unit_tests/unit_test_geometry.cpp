@@ -1099,6 +1099,74 @@ TEST_CASE("can perform quad geometry", "[quad]")
         REQUIRE(q.points[3].x == 97.0);
         REQUIRE(q.points[3].y == 97.0);
     }
+    SECTION("can detect quad perimeter ray intersection")
+    {
+        quad q = quad_from(point_at(100.0, 100.0), point_at(200.0, 100.0), point_at(100.0, 200.0), point_at(200.0, 200.0));
+        point_2d origin = point_at(150.0, 150.0);
+        vector_2d heading = vector_to(-1.0, 0.0);
+        point_2d hit_point = point_at(0.0, 0.0);
+        double hit_distance = 0.0;
+
+        // Ray at quad center, aimed left
+        REQUIRE(quad_perimeter_ray_intersection(origin, heading, q, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+
+        // Ray at quad center, aimed right
+        heading = vector_to(1.0, 0.0);
+        REQUIRE(quad_perimeter_ray_intersection(origin, heading, q, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+
+        // Ray at quad center, aimed up
+        heading = vector_to(0.0, -1.0);
+        REQUIRE(quad_perimeter_ray_intersection(origin, heading, q, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+
+        // Ray at quad center, aimed down
+        heading = vector_to(0.0, 1.0);
+        REQUIRE(quad_perimeter_ray_intersection(origin, heading, q, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+
+        // Ray at quad center, aimed diagonally down-right
+        heading = vector_to(1.0, 1.0);
+        REQUIRE(quad_perimeter_ray_intersection(origin, heading, q, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50 * sqrt(2)).margin(__FLT_EPSILON__));
+
+        // Ray outside quad, aimed left at it
+        origin = point_at(205.0, 150);
+        heading = vector_to(-1.0, 0.0);
+        REQUIRE(quad_perimeter_ray_intersection(origin, heading, q, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+
+        // Ray outside quad, aimed diagonally down-right at it
+        origin = point_at(0.0, 0.0);
+        heading = vector_to(1.0, 1.0);
+        REQUIRE(quad_perimeter_ray_intersection(origin, heading, q, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(100.0 * sqrt(2.0)).margin(__FLT_EPSILON__));
+
+        // Ray outside quad, aimed left away from it
+        origin = point_at(0.0, 0.0);
+        heading = vector_to(-1.0, 0.0);
+        hit_point = point_at(-1000.0, -1000.0);
+        hit_distance = -1000.0;
+        REQUIRE_FALSE(quad_perimeter_ray_intersection(origin, heading, q, hit_point, hit_distance));
+        REQUIRE(hit_point.x == -1000.0);
+        REQUIRE(hit_point.y == -1000.0);
+        REQUIRE(hit_distance == -1000.0);
+    }
     SECTION("can detect quad intersection")
     {
         quad q1 = quad_from(point_at(0.0, 0.0), point_at(200.0, 0.0), point_at(100.0, 200.0), point_at(300.0, 200.0));
