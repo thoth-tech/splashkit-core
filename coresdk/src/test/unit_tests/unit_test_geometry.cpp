@@ -769,6 +769,74 @@ TEST_CASE("can perform triangle geometry", "[triangle]")
         REQUIRE(t.points[2].x == 100.0);
         REQUIRE(t.points[2].y == 200.0);
     }
+    SECTION("can detect triangle perimeter ray intersection")
+    {
+        triangle t = triangle_from(point_at(0.0, 0.0), point_at(100.0, 0.0), point_at(0.0, 100.0));
+        point_2d origin = point_at(5.0, 5.0);
+        vector_2d heading = vector_to(-1.0, 0.0);
+        point_2d hit_point = point_at(0.0, 0.0);
+        double hit_distance = 0.0;
+
+        // Ray inside triangle, aimed left
+        REQUIRE(triangle_perimeter_ray_intersection(origin, heading, t, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(0.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+
+        // Ray inside triangle, aimed right
+        heading = vector_to(1.0, 0.0);
+        REQUIRE(triangle_perimeter_ray_intersection(origin, heading, t, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(95.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(90.0).margin(__FLT_EPSILON__));
+
+        // Ray inside triangle, aimed up
+        heading = vector_to(0.0, -1.0);
+        REQUIRE(triangle_perimeter_ray_intersection(origin, heading, t, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(0.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+
+        // Ray inside triangle, aimed down
+        heading = vector_to(0.0, 1.0);
+        REQUIRE(triangle_perimeter_ray_intersection(origin, heading, t, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(95.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(90.0).margin(__FLT_EPSILON__));
+
+        // Ray inside triangle, aimed diagonally down-right
+        heading = vector_to(1.0, 1.0);
+        REQUIRE(triangle_perimeter_ray_intersection(origin, heading, t, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(45.0 * sqrt(2.0)).margin(__FLT_EPSILON__));
+
+        // Ray outside triangle, aimed up at it
+        origin = point_at(5.0, 100.0);
+        heading = vector_to(0.0, -1.0);
+        REQUIRE(triangle_perimeter_ray_intersection(origin, heading, t, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(95.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+
+        // Ray outside triangle, aimed diagonally up-left at it
+        origin = point_at(100.0, 100.0);
+        heading = vector_to(-1.0, -1.0);
+        REQUIRE(triangle_perimeter_ray_intersection(origin, heading, t, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0 * sqrt(2.0)).margin(__FLT_EPSILON__));
+
+        // Ray outside triangle, aimed right away from it
+        origin = point_at(100.0, 100.0);
+        heading = vector_to(1.0, 0.0);
+        hit_point = point_at(-1000.0, -1000.0);
+        hit_distance = -1000.0;
+        REQUIRE_FALSE(triangle_perimeter_ray_intersection(origin, heading, t, hit_point, hit_distance));
+        REQUIRE(hit_point.x == -1000.0);
+        REQUIRE(hit_point.y == -1000.0);
+        REQUIRE(hit_distance == -1000.0);
+    }
     SECTION("can detect triangle-rectangle intersection")
     {
         triangle t = triangle_from(point_at(0.0, 0.0), point_at(200.0, 0.0), point_at(100.0, 200.0));
