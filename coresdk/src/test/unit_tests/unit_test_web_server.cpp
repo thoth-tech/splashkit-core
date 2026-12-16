@@ -39,11 +39,13 @@ namespace
         string body;
     };
 
-    http_result request_loopback(unsigned short port, http_method method, const string &body)
+    http_result request_loopback(unsigned short port, http_method method, const string &body, bool chunked)
     {
         http_result result;
+        const std::unique_ptr<curl_slist, decltype(&curl_slist_free_all)> headers(
+            chunked ? curl_slist_append(nullptr, "Transfer-Encoding: chunked") : nullptr, curl_slist_free_all);
         const std::unique_ptr<CURL, decltype(&curl_easy_cleanup)> client(curl_easy_init(), curl_easy_cleanup);
-        if (!client)
+        if (!client || (chunked && !headers))
         {
             return result;
         }
@@ -53,6 +55,7 @@ namespace
         curl_easy_setopt(client.get(), CURLOPT_NOPROXY, "*");
         curl_easy_setopt(client.get(), CURLOPT_NOSIGNAL, 1L);
         curl_easy_setopt(client.get(), CURLOPT_TIMEOUT_MS, 5000L);
+        curl_easy_setopt(client.get(), CURLOPT_HTTPHEADER, headers.get());
 
         if (method != HTTP_GET_METHOD)
         {
@@ -101,7 +104,7 @@ namespace
     void verify_web_response(web_server server, unsigned short port, const string &response_body,
                              http_method method = HTTP_GET_METHOD, const string &request_payload = "")
     {
-        auto response = std::async(std::launch::async, request_loopback, port, method, request_payload);
+        auto response = std::async(std::launch::async, request_loopback, port, method, request_payload, false);
         INFO("Waiting up to 3 seconds for an HTTP request on loopback port " << port);
         REQUIRE(wait_for_web_request(server));
         auto request = next_web_request(server);
@@ -156,7 +159,7 @@ TEST_CASE("web server can restart on the same port", "[web_server]")
     REQUIRE(server);
     verify_web_response(server.get(), port, "restarted server");
 
-    auto pending_response = std::async(std::launch::async, request_loopback, port, HTTP_GET_METHOD, string{});
+    auto pending_response = std::async(std::launch::async, request_loopback, port, HTTP_GET_METHOD, string{}, false);
     REQUIRE(wait_for_web_request(server.get()));
     server.reset();
 
@@ -186,5 +189,29 @@ TEST_CASE("web server receives complete request bodies", "[web_server]")
     {
         const string body = R"({"notes":")" + string(20000, 'a') + R"(","complete":true})";
         verify_web_response(server.get(), port, "ok", HTTP_PUT_METHOD, body);
+    }
+}
+
+TEST_CASE("web server limits request bodies to 8 MiB", "[web_server]")
+{
+    constexpr size_t MAX_BODY_SIZE = 8 * 1024 * 1024;
+    const std::unique_ptr<sk_web_server, decltype(&stop_web_server)> server(start_web_server(0), stop_web_server);
+    REQUIRE(server);
+    const auto port = loopback_port(server.get());
+
+    SECTION("accepts a body exactly at the limit")
+    {
+        verify_web_response(server.get(), port, "ok", HTTP_POST_METHOD, string(MAX_BODY_SIZE, 'a'));
+    }
+
+    SECTION("rejects a body one byte over the limit")
+    {
+        const bool chunked = GENERATE(false, true);
+        CAPTURE(chunked);
+        const auto result = request_loopback(port, HTTP_PUT_METHOD, string(MAX_BODY_SIZE + 1, 'a'), chunked);
+        INFO(curl_easy_strerror(result.transfer));
+        REQUIRE(result.transfer == CURLE_OK);
+        CHECK(result.status == 413);
+        CHECK_FALSE(has_incoming_requests(server.get()));
     }
 }

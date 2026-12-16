@@ -25,18 +25,31 @@ namespace splashkit_lib
         bool stopping = false;
     };
 
-    static bool read_request_body(mg_connection *conn, long long content_length, string &body)
+    enum class request_body_result
     {
+        success,
+        bad_request,
+        too_large
+    };
+
+    static request_body_result read_request_body(mg_connection *conn, long long content_length, string &body)
+    {
+        constexpr size_t MAX_BODY_SIZE = 8 * 1024 * 1024;
+        if (content_length > static_cast<long long>(MAX_BODY_SIZE))
+        {
+            return request_body_result::too_large;
+        }
+
         if (content_length < 0)
         {
             const char *encoding = mg_get_header(conn, "Transfer-Encoding");
             if (!encoding)
             {
-                return true; // A request without body framing has no body.
+                return request_body_result::success; // A request without body framing has no body.
             }
             if (mg_strcasecmp(encoding, "chunked") != 0)
             {
-                return false;
+                return request_body_result::bad_request;
             }
         }
 
@@ -44,10 +57,19 @@ namespace splashkit_lib
         int bytes_read;
         while ((bytes_read = mg_read(conn, buffer, sizeof(buffer))) > 0)
         {
+            if (body.size() + static_cast<size_t>(bytes_read) > MAX_BODY_SIZE)
+            {
+                return request_body_result::too_large;
+            }
+
             body.append(buffer, bytes_read);
         }
 
-        return bytes_read == 0 && (content_length < 0 || body.size() == static_cast<unsigned long long>(content_length));
+        if (bytes_read != 0 || (content_length >= 0 && body.size() != static_cast<unsigned long long>(content_length)))
+        {
+            return request_body_result::bad_request;
+        }
+        return request_body_result::success;
     }
 
     static int begin_request_handler(struct mg_connection *conn)
@@ -105,12 +127,16 @@ namespace splashkit_lib
             r->method = UNKNOWN_HTTP_METHOD;
         }
 
-        if ((r->method == HTTP_POST_METHOD || r->method == HTTP_PUT_METHOD)
-            && !read_request_body(conn, request_info->content_length, r->body))
+        if (r->method == HTTP_POST_METHOD || r->method == HTTP_PUT_METHOD)
         {
-            delete r;
-            mg_printf(conn, "HTTP/1.1 400 Bad Request\r\nConnection: close\r\nContent-Length: 0\r\n\r\n");
-            return 1;
+            const auto result = read_request_body(conn, request_info->content_length, r->body);
+            if (result != request_body_result::success)
+            {
+                delete r;
+                const char *status = result == request_body_result::too_large ? "413 Content Too Large" : "400 Bad Request";
+                mg_printf(conn, "HTTP/1.1 %s\r\nConnection: close\r\nContent-Length: 0\r\n\r\n", status);
+                return 1;
+            }
         }
 
         r->server = user_data->server;
