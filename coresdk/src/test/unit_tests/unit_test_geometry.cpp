@@ -604,6 +604,74 @@ TEST_CASE("can perform rectangle geometry", "[rectangle]")
         REQUIRE(r.width == 100.0);
         REQUIRE(r.height == 100.0);
     }
+    SECTION("can detect rectangle perimeter ray intersection")
+    {
+        rectangle r = rectangle_from(100.0, 100.0, 100.0, 100.0);
+        point_2d origin = point_at(150.0, 150.0);
+        vector_2d heading = vector_to(-1.0, 0.0);
+        point_2d hit_point = point_at(0.0, 0.0);
+        double hit_distance = 0.0;
+
+        // Ray at rect center, aimed at left edge
+        REQUIRE(rectangle_perimeter_ray_intersection(origin, heading, r, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+
+        // Ray at rect center, aimed at right edge
+        heading = vector_to(1.0, 0.0);
+        REQUIRE(rectangle_perimeter_ray_intersection(origin, heading, r, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+
+        // Ray at rect center, aimed at top edge
+        heading = vector_to(0.0, -1.0);
+        REQUIRE(rectangle_perimeter_ray_intersection(origin, heading, r, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+
+        // Ray at rect center, aimed at bottom edge
+        heading = vector_to(0.0, 1.0);
+        REQUIRE(rectangle_perimeter_ray_intersection(origin, heading, r, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50.0).margin(__FLT_EPSILON__));
+
+        // Ray at rect center, aimed diagonally down-right
+        heading = vector_to(1.0, 1.0);
+        REQUIRE(rectangle_perimeter_ray_intersection(origin, heading, r, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(50 * sqrt(2)).margin(__FLT_EPSILON__));
+
+        // Ray outside rect, aimed left at it
+        origin = point_at(205.0, 150);
+        heading = vector_to(-1.0, 0.0);
+        REQUIRE(rectangle_perimeter_ray_intersection(origin, heading, r, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(200.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(150.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(5.0).margin(__FLT_EPSILON__));
+
+        // Ray outside rect, aimed diagonally down-right at it
+        origin = point_at(0.0, 0.0);
+        heading = vector_to(1.0, 1.0);
+        REQUIRE(rectangle_perimeter_ray_intersection(origin, heading, r, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(100.0).margin(__FLT_EPSILON__));
+        REQUIRE(hit_distance == Catch::Detail::Approx(100.0 * sqrt(2.0)).margin(__FLT_EPSILON__));
+
+        // Ray outside rect, aimed left away from it
+        origin = point_at(0.0, 0.0);
+        heading = vector_to(-1.0, 0.0);
+        hit_point = point_at(-1000.0, -1000.0);
+        hit_distance = -1000.0;
+        REQUIRE_FALSE(rectangle_perimeter_ray_intersection(origin, heading, r, hit_point, hit_distance));
+        REQUIRE(hit_point.x == -1000.0);
+        REQUIRE(hit_point.y == -1000.0);
+        REQUIRE(hit_distance == -1000.0);
+    }
     SECTION("can calculate intersection")
     {
         rectangle r1 = rectangle_from(100.0, 100.0, 200.0, 200.0);
