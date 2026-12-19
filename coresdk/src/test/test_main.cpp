@@ -102,6 +102,7 @@ int main(int argv, char **args)
         }
 
         reset_quit();
+        process_events();
     } while (opt != -1);
     return 0;
 }
