@@ -18,6 +18,7 @@ using std::string;
 namespace splashkit_lib
 {
     struct rectangle;
+    struct circle;
 
     /**
      * Vectors represent a direction and distance, and can be visualised as an
