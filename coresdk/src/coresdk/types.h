@@ -22,15 +22,6 @@ using std::vector;
 
 namespace splashkit_lib
 {
-    /**
-     * Animations are created from an `animation_script`. Each animation tracks
-     * the current frame for one animation sequence. You update this animation
-     * and draw with it. This allows you to have the one script being used to
-     * create lots of individual animations, where each animation is potentially
-     * at a different frame.
-     *
-     * @attribute class animation
-     */
     typedef struct _animation_data *animation;
 
     /**
