@@ -16,6 +16,21 @@ namespace splashkit_lib
     typedef struct _animation_data *animation;
 
     /**
+     * Determines the effect of the camera on a drawing operation.
+     *
+     * @constant DRAW_TO_SCREEN means camera has no affect.
+     * @constant DRAW_TO_WORLD  means camera has an affect.
+     * @constant DRAW_DEFAULT   means camera has an affect only if drawn to a
+     *                          window.
+     */
+    enum drawing_dest
+    {
+        DRAW_TO_SCREEN, // no camera effect
+        DRAW_TO_WORLD,  // camera effect
+        DRAW_DEFAULT    // camera effect on screen, but not on bitmaps
+    };
+
+    /**
      * Drawing options allow you to customise drawing options. These should be
      * initialised using the drawing option functions such as `option_defaults`.
      *

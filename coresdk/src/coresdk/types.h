@@ -113,21 +113,6 @@ namespace splashkit_lib
     };
 
     /**
-     * Determines the effect of the camera on a drawing operation.
-     *
-     * @constant DRAW_TO_SCREEN means camera has no affect.
-     * @constant DRAW_TO_WORLD  means camera has an affect.
-     * @constant DRAW_DEFAULT   means camera has an affect only if drawn to a
-     *                          window.
-     */
-    enum drawing_dest
-    {
-        DRAW_TO_SCREEN, // no camera effect
-        DRAW_TO_WORLD,  // camera effect
-        DRAW_DEFAULT    // camera effect on screen, but not on bitmaps
-    };
-
-    /**
      * Raspberry Pi GPIO Board Pin Descriptions:
      *
      * @constant PIN_1    3.3V Power Supply
