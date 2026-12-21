@@ -171,15 +171,6 @@ namespace splashkit_lib
     };
 
     /**
-     * Each display value represents a physical display attached to the
-     * computer. You can use this to query the displays position and size.
-     *
-     * @attribute class display
-     * @attribute no_destructor true
-     */
-    typedef struct sk_display *display;
-
-    /**
      * Raspberry Pi GPIO Board Pin Descriptions:
      *
      * @constant PIN_1    3.3V Power Supply
