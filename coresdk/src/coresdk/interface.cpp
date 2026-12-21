@@ -14,6 +14,7 @@
 #include "utility_functions.h"
 
 #include "interface_driver.h"
+#include "images.h"
 
 #include <cmath>
 

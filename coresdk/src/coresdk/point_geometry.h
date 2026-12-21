@@ -10,11 +10,12 @@
 
 #include "types.h"
 #include "window_manager.h"
-#include "images.h"
 #include "vector_2d.h"
 
 namespace splashkit_lib
 {
+    typedef struct _bitmap_data *bitmap;
+
     /**
      * Returns a point at the given location.
      *

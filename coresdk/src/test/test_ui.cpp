@@ -12,6 +12,7 @@
 #include "utils.h"
 #include "input.h"
 #include "interface.h"
+#include "images.h"
 #include <vector>
 #include <iostream>
 using namespace std;

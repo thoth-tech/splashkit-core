@@ -13,6 +13,7 @@
 #include "random.h"
 #include "text.h"
 #include "utils.h"
+#include "images.h"
 
 #include <iostream>
 using namespace std;

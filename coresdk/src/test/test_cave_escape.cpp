@@ -15,6 +15,8 @@
 #include "music.h"
 #include "input.h"
 #include "random.h"
+#include "sprites.h"
+#include "images.h"
 
 using namespace splashkit_lib;
 
