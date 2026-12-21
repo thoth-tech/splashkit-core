@@ -23,16 +23,6 @@ using std::vector;
 namespace splashkit_lib
 {
     /**
-     * Bitmaps represent image resources in SplashKit. You can load these from
-     * file, download them from the internet, or create and draw them yourself.
-     * Once created or loaded, you can draw the bitmap and you can draw onto
-     * the bitmap.
-     *
-     * @attribute class bitmap
-     */
-    typedef struct _bitmap_data *bitmap;
-
-    /**
      * Use font styles to set the style of a font. Setting the style is time
      * consuming, so create alternative font variables for each different
      * style you want to work with. Note that these values can be logical

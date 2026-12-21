@@ -20,6 +20,8 @@
 #include "types.h"
 namespace splashkit_lib
 {
+    typedef struct _bitmap_data *bitmap;
+
     /**
      *  This enumeration contains a list of all of the different kinds of
      *  events that a Sprite can raise. When the event is raised the assocated
