@@ -10,10 +10,22 @@
 
 #include "types.h"
 #include "vector_2d.h"
-#include "quad_geometry.h"
 
 namespace splashkit_lib
 {
+    struct quad;
+
+    /**
+     * A triangle consists of three points, being the three points of the
+     * triangle.
+     *
+     * @field points  The points of the triangle
+     */
+    struct triangle
+    {
+        point_2d points[3];
+    };
+
     /**
      * Generate a triangle from a set of points.
      *

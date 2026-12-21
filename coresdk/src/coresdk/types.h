@@ -42,17 +42,6 @@ namespace splashkit_lib
     };
 
     /**
-     * A triangle consists of three points, being the three points of the
-     * triangle.
-     *
-     * @field points  The points of the triangle
-     */
-    struct triangle
-    {
-        point_2d points[3];
-    };
-
-    /**
      * A line goes from a start point to an end point.
      *
      * @field start_point   The start of the line

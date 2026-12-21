@@ -14,6 +14,7 @@
 #include <string>
 #include "types.h"
 #include "vector_2d.h"
+#include "triangle_geometry.h"
 
 using std::string;
 

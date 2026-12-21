@@ -17,6 +17,7 @@ using std::vector;
 namespace splashkit_lib
 {
     struct matrix_2d;
+    struct triangle;
 
     /**
      * Quads (quadrilaterals) are shapes with 4 sides, but unlike `rectangle`,

@@ -10,6 +10,7 @@
 
 #include "types.h"
 #include "vector_2d.h"
+#include "triangle_geometry.h"
 
 #include <vector>
 using std::vector;
