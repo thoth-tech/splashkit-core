@@ -21,7 +21,7 @@
 #include <string>
 #include <vector>
 
-#include "types.h"
+#include "color.h"
 
 using std::string;
 using std::vector;

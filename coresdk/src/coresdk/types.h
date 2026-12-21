@@ -23,22 +23,6 @@ using std::vector;
 namespace splashkit_lib
 {
     /**
-     * Colors can be used when drawing shapes and clearing surfaces. Color in
-     * splashkit does include a alpha value used for opacity, which allows you
-     * to have partially transparent colors.
-     *
-     * @field r   The red component of the color (between 0 and 1.0)
-     * @field g   The green component of the color (between 0 and 1.0)
-     * @field b   The blue component of the color (between 0 and 1.0)
-     * @field a   The alpha component of the color (between 0 and 1.0)
-     *
-     */
-    struct color
-    {
-        float r, g, b, a;
-    };
-
-    /**
      * Bitmaps represent image resources in SplashKit. You can load these from
      * file, download them from the internet, or create and draw them yourself.
      * Once created or loaded, you can draw the bitmap and you can draw onto

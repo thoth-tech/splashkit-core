@@ -12,6 +12,7 @@
 #define window_manager_hpp
 
 #include "color.h"
+#include "types.h"
 
 #include <string>
 using std::string;
