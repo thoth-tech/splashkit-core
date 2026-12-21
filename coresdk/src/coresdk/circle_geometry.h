@@ -9,6 +9,7 @@
 #define circle_geometry_hpp
 
 #include "types.h"
+#include "vector_2d.h"
 namespace splashkit_lib
 {
     /**

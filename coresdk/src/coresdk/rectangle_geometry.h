@@ -9,6 +9,7 @@
 #define rectangle_geometry_H
 
 #include "types.h"
+#include "vector_2d.h"
 #include <string>
 
 using std::string;

@@ -13,6 +13,7 @@
 #define animations_h
 
 #include "drawing_options.h"
+#include "vector_2d.h"
 
 #include <string>
 using std::string;

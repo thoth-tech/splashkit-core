@@ -9,6 +9,7 @@
 #define line_geometry_hpp
 
 #include "types.h"
+#include "vector_2d.h"
 
 #include <vector>
 using std::vector;

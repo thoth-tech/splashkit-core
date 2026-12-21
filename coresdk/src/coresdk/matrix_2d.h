@@ -13,6 +13,7 @@
 
 #include <string>
 #include "types.h"
+#include "vector_2d.h"
 
 using std::string;
 

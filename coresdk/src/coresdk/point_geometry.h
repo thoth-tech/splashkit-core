@@ -11,6 +11,7 @@
 #include "types.h"
 #include "window_manager.h"
 #include "images.h"
+#include "vector_2d.h"
 
 namespace splashkit_lib
 {

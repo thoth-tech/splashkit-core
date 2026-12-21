@@ -9,6 +9,7 @@
 #define triangle_geometry_h
 
 #include "types.h"
+#include "vector_2d.h"
 
 namespace splashkit_lib
 {
