@@ -19,6 +19,7 @@ using std::string;
 
 namespace splashkit_lib
 {
+    struct quad;
 
     /**
      *  In SplashKit, matrices can be used to combine together a number of

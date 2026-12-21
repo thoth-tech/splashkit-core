@@ -10,6 +10,7 @@
 
 #include "types.h"
 #include "vector_2d.h"
+#include "quad_geometry.h"
 namespace splashkit_lib
 {
     /**

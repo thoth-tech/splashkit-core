@@ -9,6 +9,7 @@
 #define rectangle_geometry_H
 
 #include "types.h"
+#include "quad_geometry.h"
 #include <string>
 
 using std::string;
