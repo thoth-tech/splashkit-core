@@ -8,8 +8,8 @@
 #ifndef quad_geometry_h
 #define quad_geometry_h
 
-#include "types.h"
 #include "vector_2d.h"
+#include "point_geometry.h"
 
 #include <vector>
 using std::vector;

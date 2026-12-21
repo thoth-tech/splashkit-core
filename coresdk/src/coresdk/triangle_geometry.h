@@ -8,8 +8,8 @@
 #ifndef triangle_geometry_h
 #define triangle_geometry_h
 
-#include "types.h"
 #include "vector_2d.h"
+#include "point_geometry.h"
 
 namespace splashkit_lib
 {

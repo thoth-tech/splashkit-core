@@ -8,7 +8,6 @@
 #ifndef circle_geometry_hpp
 #define circle_geometry_hpp
 
-#include "types.h"
 #include "quad_geometry.h"
 namespace splashkit_lib
 {

@@ -8,14 +8,38 @@
 #ifndef point_geometry_h
 #define point_geometry_h
 
-#include "types.h"
-#include "window_manager.h"
-#include "vector_2d.h"
-#include "quad_geometry.h"
+#include <string>
+using std::string;
 
 namespace splashkit_lib
 {
     typedef struct _bitmap_data *bitmap;
+    typedef struct _window_data *window;
+    struct vector_2d;
+    struct quad;
+    struct triangle;
+    struct rectangle;
+    struct circle;
+    struct line;
+
+    /**
+     * A Point2D represents an location in Cartesian coordinates (x,y).
+     * The x value represents the distance from the left edge of the window or bitmap, increasing
+     * in value as you travel right. The y value represents the distance from the top
+     * edge of the window or bitmap, and increases as you travel down toward the bottom.
+     *
+     * Point2D is a great way to keep track of the location of something in a 2D space like
+     * a Window or Bitmap.
+     *
+     * @field x   The distance from the left side of the bitmap or window (
+     *            increasing as you go to the right)
+     * @field y   The distance from the top of a bitmap or window (increasing
+     *            as you go down).
+     */
+    struct point_2d
+    {
+        double x, y;
+    };
 
     /**
      * Returns a point at the given location.

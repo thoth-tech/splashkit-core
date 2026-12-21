@@ -10,8 +10,6 @@
 #ifndef vector_2d_h
 #define vector_2d_h
 
-#include "types.h"
-
 #include <string>
 using std::string;
 
@@ -20,6 +18,7 @@ namespace splashkit_lib
     struct rectangle;
     struct circle;
     struct line;
+    struct point_2d;
 
     /**
      * Vectors represent a direction and distance, and can be visualised as an

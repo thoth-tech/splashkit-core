@@ -12,7 +12,6 @@
 #define window_manager_hpp
 
 #include "color.h"
-#include "types.h"
 
 #include <string>
 using std::string;
@@ -20,6 +19,7 @@ using std::string;
 namespace splashkit_lib
 {
     typedef struct _bitmap_data *bitmap;
+    struct point_2d;
 
     /**
      * The Window type is used to refer to a window that you have opened
