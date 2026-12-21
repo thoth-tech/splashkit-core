@@ -9,6 +9,7 @@
 
 #include "geometry.h"
 #include "window_manager.h"
+#include "text.h"
 namespace splashkit_lib
 {
     /**

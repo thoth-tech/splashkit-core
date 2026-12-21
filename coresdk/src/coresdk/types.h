@@ -23,15 +23,6 @@ using std::vector;
 namespace splashkit_lib
 {
     /**
-     * Fonts are used to draw text in SplashKit. These can be loaded from file
-     * or downloaded from the internet. Once you have a font you can use the
-     * draw text procedures to use that font when drawing.
-     *
-     * @attribute class font
-     */
-    typedef struct sk_font_data *font;
-
-    /**
      * Animations in SplashKit are controlled by an animation script. This
      * script tells SplashKit how long to play each frame, which cell in the
      * bitmap the frame relates to, and which is the next frame. You load these
