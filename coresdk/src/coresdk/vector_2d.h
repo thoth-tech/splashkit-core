@@ -19,6 +19,7 @@ namespace splashkit_lib
 {
     struct rectangle;
     struct circle;
+    struct line;
 
     /**
      * Vectors represent a direction and distance, and can be visualised as an

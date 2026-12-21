@@ -42,18 +42,6 @@ namespace splashkit_lib
     };
 
     /**
-     * A line goes from a start point to an end point.
-     *
-     * @field start_point   The start of the line
-     * @field end_point     The end of the line
-     */
-    struct line
-    {
-        point_2d start_point;
-        point_2d end_point;
-    };
-
-    /**
      * Raspberry Pi GPIO Board Pin Descriptions:
      *
      * @constant PIN_1    3.3V Power Supply
