@@ -21,6 +21,7 @@
 namespace splashkit_lib
 {
     typedef struct _bitmap_data *bitmap;
+    typedef struct _animation_script_data *animation_script;
 
     /**
      *  This enumeration contains a list of all of the different kinds of
