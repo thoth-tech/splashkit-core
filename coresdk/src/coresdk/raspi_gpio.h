@@ -131,6 +131,20 @@ namespace splashkit_lib
     };
 
     /**
+     * GPIO Pin Values:
+     *
+     * @constant GPIO_DEFAULT_VALUE  Default value, indicates error.
+     * @constant GPIO_LOW   Logic low (0).
+     * @constant GPIO_HIGH  Logic high (1).
+     */
+    enum gpio_pin_value
+    {
+        GPIO_DEFAULT_VALUE = -1,
+        GPIO_LOW = 0,
+        GPIO_HIGH = 1
+    };
+
+    /**
      * @brief Initializes the GPIO library.
      *
      * This function initializes the GPIO library for use. It should be called before any other GPIO functions.

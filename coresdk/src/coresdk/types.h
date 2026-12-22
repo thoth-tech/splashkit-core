@@ -23,20 +23,6 @@ using std::vector;
 namespace splashkit_lib
 {
     /**
-     * GPIO Pin Values:
-     *
-     * @constant GPIO_DEFAULT_VALUE  Default value, indicates error.
-     * @constant GPIO_LOW   Logic low (0).
-     * @constant GPIO_HIGH  Logic high (1).
-     */
-    enum gpio_pin_value
-    {
-        GPIO_DEFAULT_VALUE = -1,
-        GPIO_LOW = 0,
-        GPIO_HIGH = 1
-    };
-
-    /**
      * GPIO Pull-up/Pull-down Configurations:
      *
      * @constant PUD_OFF   No pull-up or pull-down resistor.
