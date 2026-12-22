@@ -4,7 +4,6 @@
 
 #include "catch.hpp"
 
-#include "types.h"
 #include "graphics.h"
 #include "resources.h"
 

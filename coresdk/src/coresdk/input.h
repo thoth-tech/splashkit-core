@@ -10,7 +10,6 @@
 #ifndef input_hpp
 #define input_hpp
 
-#include "types.h"
 #include "window_manager.h"
 
 #include "text_input.h"

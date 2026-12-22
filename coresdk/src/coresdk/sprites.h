@@ -17,7 +17,6 @@
 #define sprites_h
 
 #include "matrix_2d.h"
-#include "types.h"
 namespace splashkit_lib
 {
     typedef struct _bitmap_data *bitmap;

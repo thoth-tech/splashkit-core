@@ -11,7 +11,6 @@
 #define images_h
 
 #include "drawing_options.h"
-#include "types.h"
 #include "physics.h"
 
 #include <string>

@@ -8,7 +8,6 @@
 
 #include "bundles.h"
 
-#include "types.h"
 #include "resources.h"
 #include "utility_functions.h"
 #include "images.h"

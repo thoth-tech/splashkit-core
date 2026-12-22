@@ -8,7 +8,6 @@
 #ifndef line_geometry_hpp
 #define line_geometry_hpp
 
-#include "types.h"
 #include "triangle_geometry.h"
 
 #include <vector>

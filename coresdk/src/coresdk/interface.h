@@ -11,7 +11,6 @@
  */
 
 #include "graphics.h"
-#include "types.h"
 #include "text.h"
 
 #include <string>

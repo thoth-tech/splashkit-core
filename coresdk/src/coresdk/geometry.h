@@ -10,7 +10,6 @@
 #ifndef geometry_hpp
 #define geometry_hpp
 
-#include "types.h"
 #include "point_geometry.h"
 #include "rectangle_geometry.h"
 #include "line_geometry.h"

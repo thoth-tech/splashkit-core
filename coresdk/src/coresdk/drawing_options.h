@@ -8,7 +8,6 @@
 #define drawing_options_hpp
 
 #include "geometry.h"
-#include "types.h"
 #include "window_manager.h"
 #include "animations.h"
 namespace splashkit_lib

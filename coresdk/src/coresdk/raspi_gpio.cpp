@@ -10,7 +10,6 @@
 #include "gpio_driver.h"
 #include "raspi_adc.h"
 #include "easylogging++.h"
-#include "types.h"
 #include "backend_types.h"
 #include <iostream>
 using namespace std;

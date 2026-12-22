@@ -11,8 +11,6 @@
 #ifndef genai_hpp
 #define genai_hpp
 
-#include "types.h"
-
 #include <string>
 #include <vector>
 

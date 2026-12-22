@@ -15,8 +15,6 @@
 #include <vector>
 #include <map>
 
-#include "types.h"
-
 using std::string;
 using std::vector;
 using std::map;
