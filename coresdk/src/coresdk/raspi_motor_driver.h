@@ -13,7 +13,7 @@
 #include <map>
 #include "backend_types.h" // for pointer_identifier
 #include "easylogging++.h"
-#include "types.h"
+#include "raspi_gpio.h"
 
 namespace splashkit_lib
 {

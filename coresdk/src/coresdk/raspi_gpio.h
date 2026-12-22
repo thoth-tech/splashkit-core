@@ -17,6 +17,94 @@
 namespace splashkit_lib
 {
     /**
+     * Raspberry Pi GPIO Board Pin Descriptions:
+     *
+     * @constant PIN_1    3.3V Power Supply
+     * @constant PIN_2    5V Power Supply
+     * @constant PIN_3    GPIO 2 / SDA (I2C)
+     * @constant PIN_4    5V Power Supply
+     * @constant PIN_5    GPIO 3 / SCL (I2C)
+     * @constant PIN_6    Ground
+     * @constant PIN_7    GPIO 4 / GPCLK0
+     * @constant PIN_8    GPIO 14 / TXD (UART)
+     * @constant PIN_9    Ground
+     * @constant PIN_10   GPIO 15 / RXD (UART)
+     * @constant PIN_11   GPIO 17
+     * @constant PIN_12   GPIO 18 / PCM_CLK
+     * @constant PIN_13   GPIO 27
+     * @constant PIN_14   Ground
+     * @constant PIN_15   GPIO 22
+     * @constant PIN_16   GPIO 23
+     * @constant PIN_17   3.3V Power Supply
+     * @constant PIN_18   GPIO 24
+     * @constant PIN_19   GPIO 10 / MOSI (SPI)
+     * @constant PIN_20   Ground
+     * @constant PIN_21   GPIO 9 / MISO (SPI)
+     * @constant PIN_22   GPIO 25
+     * @constant PIN_23   GPIO 11 / SCLK (SPI)
+     * @constant PIN_24   GPIO 8 / CE0 (SPI)
+     * @constant PIN_25   Ground
+     * @constant PIN_26   GPIO 7 / CE1 (SPI)
+     * @constant PIN_27   ID_SD (I2C ID EEPROM)
+     * @constant PIN_28   ID_SC (I2C ID EEPROM)
+     * @constant PIN_29   GPIO 5
+     * @constant PIN_30   Ground
+     * @constant PIN_31   GPIO 6
+     * @constant PIN_32   GPIO 12 / PWM0
+     * @constant PIN_33   GPIO 13
+     * @constant PIN_34   Ground
+     * @constant PIN_35   GPIO 19 / MISO (PCM)
+     * @constant PIN_36   GPIO 16 / CE0 (PCM_FS)
+     * @constant PIN_37   GPIO 26
+     * @constant PIN_38   GPIO 20 / MOSI (PCM_DIN)
+     * @constant PIN_39   Ground
+     * @constant PIN_40   GPIO 21 / SCLK (PCM_DOUT)
+     */
+    enum gpio_pin
+    {
+        PIN_1 = 1,
+        PIN_2 = 2,
+        PIN_3 = 3,
+        PIN_4 = 4,
+        PIN_5 = 5,
+        PIN_6 = 6,
+        PIN_7 = 7,
+        PIN_8 = 8,
+        PIN_9 = 9,
+        PIN_10 = 10,
+        PIN_11 = 11,
+        PIN_12 = 12,
+        PIN_13 = 13,
+        PIN_14 = 14,
+        PIN_15 = 15,
+        PIN_16 = 16,
+        PIN_17 = 17,
+        PIN_18 = 18,
+        PIN_19 = 19,
+        PIN_20 = 20,
+        PIN_21 = 21,
+        PIN_22 = 22,
+        PIN_23 = 23,
+        PIN_24 = 24,
+        PIN_25 = 25,
+        PIN_26 = 26,
+        PIN_27 = 27,
+        PIN_28 = 28,
+        PIN_29 = 29,
+        PIN_30 = 30,
+        PIN_31 = 31,
+        PIN_32 = 32,
+        PIN_33 = 33,
+        PIN_34 = 34,
+        PIN_35 = 35,
+        PIN_36 = 36,
+        PIN_37 = 37,
+        PIN_38 = 38,
+        PIN_39 = 39,
+        PIN_40 = 40,
+    };
+
+    /**
      * @brief Initializes the GPIO library.
      *
      * This function initializes the GPIO library for use. It should be called before any other GPIO functions.
