@@ -48,6 +48,17 @@ namespace splashkit_lib
     typedef struct _motor_data *motor_device;
 
     /**
+     * Motor Movement Directions:
+     * @constant MOTOR_FORWARD  Motor moves forward.
+     * @constant MOTOR_BACKWARD Motor moves backward.
+     *  
+     * */
+      enum motor_direction {
+        MOTOR_FORWARD,
+        MOTOR_BACKWARD
+    };
+
+    /**
      * Checks if a motor device with the given name is already opened.
      * 
      * @param name  Identifier for the motor driver.

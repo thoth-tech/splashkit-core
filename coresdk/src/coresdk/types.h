@@ -23,17 +23,6 @@ using std::vector;
 namespace splashkit_lib
 {
     /**
-     * Motor Movement Directions:
-     * @constant MOTOR_FORWARD  Motor moves forward.
-     * @constant MOTOR_BACKWARD Motor moves backward.
-     *  
-     * */
-      enum motor_direction {
-        MOTOR_FORWARD,
-        MOTOR_BACKWARD
-    };
-
-    /**
      * ADC Type:
      *
      * @constant ADS7830  8-Bit, 8-Channel Sampling A/D Converter with I2C Interface
