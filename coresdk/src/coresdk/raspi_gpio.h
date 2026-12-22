@@ -105,6 +105,32 @@ namespace splashkit_lib
     };
 
     /**
+     * GPIO Pin Modes:
+     *
+     * @constant GPIO_INPUT   Input mode.
+     * @constant GPIO_OUTPUT  Output mode.
+     * @constant GPIO_ALT0    Alternate function mode 0.
+     * @constant GPIO_ALT1    Alternate function mode 1.
+     * @constant GPIO_ALT2    Alternate function mode 2.
+     * @constant GPIO_ALT3    Alternate function mode 3.
+     * @constant GPIO_ALT4    Alternate function mode 4.
+     * @constant GPIO_ALT5    Alternate function mode 5.
+     * @constant GPIO_DEFAULT_MODE  Default mode.
+     */
+    enum gpio_pin_mode
+    {
+        GPIO_INPUT = 0,
+        GPIO_OUTPUT = 1,
+        GPIO_ALT0 = 4,
+        GPIO_ALT1 = 5,
+        GPIO_ALT2 = 6,
+        GPIO_ALT3 = 7,
+        GPIO_ALT4 = 3,
+        GPIO_ALT5 = 2,
+        GPIO_DEFAULT_MODE = -1,
+    };
+
+    /**
      * @brief Initializes the GPIO library.
      *
      * This function initializes the GPIO library for use. It should be called before any other GPIO functions.
