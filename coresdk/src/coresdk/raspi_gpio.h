@@ -11,7 +11,6 @@
 
 #include <stdint.h>
 #include "networking.h"
-#include "types.h"
 #include "raspi_adc.h"
 
 namespace splashkit_lib
@@ -142,6 +141,20 @@ namespace splashkit_lib
         GPIO_DEFAULT_VALUE = -1,
         GPIO_LOW = 0,
         GPIO_HIGH = 1
+    };
+
+    /**
+     * GPIO Pull-up/Pull-down Configurations:
+     *
+     * @constant PUD_OFF   No pull-up or pull-down resistor.
+     * @constant PUD_DOWN  Enable pull-down resistor.
+     * @constant PUD_UP    Enable pull-up resistor.
+     */
+    enum pull_up_down
+    {
+        PUD_OFF = 0,
+        PUD_DOWN = 1,
+        PUD_UP = 2
     };
 
     /**

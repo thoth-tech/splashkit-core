@@ -23,20 +23,6 @@ using std::vector;
 namespace splashkit_lib
 {
     /**
-     * GPIO Pull-up/Pull-down Configurations:
-     *
-     * @constant PUD_OFF   No pull-up or pull-down resistor.
-     * @constant PUD_DOWN  Enable pull-down resistor.
-     * @constant PUD_UP    Enable pull-up resistor.
-     */
-    enum pull_up_down
-    {
-        PUD_OFF = 0,
-        PUD_DOWN = 1,
-        PUD_UP = 2
-    };
-
-    /**
      * ADC Pins:
      *
      * @constant ADC_PIN_0  Analog Input Channel 0
