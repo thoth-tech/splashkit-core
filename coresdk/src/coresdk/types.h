@@ -23,18 +23,6 @@ using std::vector;
 namespace splashkit_lib
 {
     /**
-     * ADC Type:
-     *
-     * @constant ADS7830  8-Bit, 8-Channel Sampling A/D Converter with I2C Interface
-     * @constant PCF8591  8-Bit, 4-Channel Sampling A/D Converter with I2C Interface
-     */
-    enum adc_type
-    {
-        ADS7830 = 0,
-        PCF8591 = 1,
-    };
-
-    /**
      * Motor Driver Types:
      * @constant L298N  Dual H-Bridge Motor Driver
      */

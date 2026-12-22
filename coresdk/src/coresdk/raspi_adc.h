@@ -10,8 +10,8 @@
 #ifndef raspi_adc_hpp
 #define raspi_adc_hpp
 
-#include "types.h"
 #include <string>
+using std::string;
 
 namespace splashkit_lib
 {
@@ -61,6 +61,18 @@ namespace splashkit_lib
         // ADC_COM = 12,
         // ADC_AD0 = 13,
         // ADC_AD1 = 14,
+    };
+
+    /**
+     * ADC Type:
+     *
+     * @constant ADS7830  8-Bit, 8-Channel Sampling A/D Converter with I2C Interface
+     * @constant PCF8591  8-Bit, 4-Channel Sampling A/D Converter with I2C Interface
+     */
+    enum adc_type
+    {
+        ADS7830 = 0,
+        PCF8591 = 1,
     };
 
     /**
