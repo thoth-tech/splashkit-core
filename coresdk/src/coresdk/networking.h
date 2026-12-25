@@ -14,6 +14,7 @@
 #include <string>
 #include <vector>
 #include <map>
+#include <cstdint>
 
 using std::string;
 using std::vector;
