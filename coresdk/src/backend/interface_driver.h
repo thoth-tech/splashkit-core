@@ -7,6 +7,7 @@
 
 #include <stdint.h>
 #include "graphics_driver.h"
+#include "text.h"
 namespace splashkit_lib
 {
     void sk_interface_init();

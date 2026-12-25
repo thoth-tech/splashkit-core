@@ -12,12 +12,14 @@
 #define matrix_2d_h
 
 #include <string>
-#include "types.h"
+#include "vector_2d.h"
+#include "triangle_geometry.h"
 
 using std::string;
 
 namespace splashkit_lib
 {
+    struct quad;
 
     /**
      *  In SplashKit, matrices can be used to combine together a number of

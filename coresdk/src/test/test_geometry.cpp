@@ -13,6 +13,7 @@ using namespace std;
 #include "window_manager.h"
 #include "graphics.h"
 #include "input.h"
+#include "images.h"
 
 using namespace splashkit_lib;
 

@@ -15,6 +15,7 @@
 #include "geometry.h"
 
 #include "utility_functions.h"
+#include "images.h"
 
 #include <cmath>
 

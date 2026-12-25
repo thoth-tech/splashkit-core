@@ -7,7 +7,6 @@
 #ifndef web_hpp
 #define web_hpp
 
-#include "types.h"
 #include "audio.h"
 #include "images.h"
 #include "text.h"

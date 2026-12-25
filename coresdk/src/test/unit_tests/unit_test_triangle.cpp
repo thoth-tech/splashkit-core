@@ -18,7 +18,6 @@
 
 #include "catch.hpp"
 
-#include "types.h"
 #include "triangle_geometry.h"
 #include "rectangle_geometry.h"
 #include "point_geometry.h"

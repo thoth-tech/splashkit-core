@@ -17,9 +17,11 @@
 #define sprites_h
 
 #include "matrix_2d.h"
-#include "types.h"
 namespace splashkit_lib
 {
+    typedef struct _bitmap_data *bitmap;
+    typedef struct _animation_script_data *animation_script;
+
     /**
      *  This enumeration contains a list of all of the different kinds of
      *  events that a Sprite can raise. When the event is raised the assocated

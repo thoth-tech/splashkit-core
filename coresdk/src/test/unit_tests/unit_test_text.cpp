@@ -7,7 +7,6 @@
 #include "catch.hpp"
 
 #include "text.h"
-#include "types.h"
 #include "backend_types.h"
 #include "utility_functions.h"
 

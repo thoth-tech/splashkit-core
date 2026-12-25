@@ -18,6 +18,9 @@ using std::string;
 
 namespace splashkit_lib
 {
+    typedef struct _bitmap_data *bitmap;
+    struct point_2d;
+
     /**
      * The Window type is used to refer to a window that you have opened
      * in SplashKit. You create new Windows using `open_window` and they can

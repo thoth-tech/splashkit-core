@@ -4,8 +4,8 @@
 
 #include "catch.hpp"
 
-#include "types.h"
 #include "point_geometry.h"
+#include "images.h"
 
 using namespace splashkit_lib;
 

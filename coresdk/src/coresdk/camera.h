@@ -16,6 +16,7 @@
 #define camera_hpp
 
 #include "geometry.h"
+#include "sprites.h"
 namespace splashkit_lib
 {
     /**

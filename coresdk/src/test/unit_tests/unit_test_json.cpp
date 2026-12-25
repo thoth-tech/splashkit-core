@@ -8,7 +8,6 @@
 
 #include "catch.hpp"
 
-#include "types.h"
 #include "json.h"
 #include "color.h"
 

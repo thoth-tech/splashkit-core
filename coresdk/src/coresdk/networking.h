@@ -14,8 +14,7 @@
 #include <string>
 #include <vector>
 #include <map>
-
-#include "types.h"
+#include <cstdint>
 
 using std::string;
 using std::vector;

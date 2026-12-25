@@ -13,7 +13,7 @@
 #include <map>
 #include "backend_types.h" // for pointer_identifier
 #include "easylogging++.h"
-#include "types.h"
+#include "raspi_gpio.h"
 
 namespace splashkit_lib
 {
@@ -46,6 +46,33 @@ namespace splashkit_lib
      * @attribute class motor_device
      */
     typedef struct _motor_data *motor_device;
+
+    /**
+     * Motor Movement Directions:
+     * @constant MOTOR_FORWARD  Motor moves forward.
+     * @constant MOTOR_BACKWARD Motor moves backward.
+     *  
+     * */
+      enum motor_direction {
+        MOTOR_FORWARD,
+        MOTOR_BACKWARD
+    };
+
+    /**
+     * Motor Driver Types:
+     * @constant L298N  Dual H-Bridge Motor Driver
+     */
+
+    enum motor_driver_type
+    {
+        L298N = 0,
+        // L293D = 1,
+        // TB6612FNG = 2,
+        // DRV8835 = 3,
+        // DRV8834 = 4,
+        // DRV8825 = 5,
+        // A4988 = 6,
+    };
 
     /**
      * Checks if a motor device with the given name is already opened.

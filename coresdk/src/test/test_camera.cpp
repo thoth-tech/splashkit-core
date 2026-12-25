@@ -11,6 +11,7 @@
 #include "graphics.h"
 #include "camera.h"
 #include "input.h"
+#include "images.h"
 
 using namespace splashkit_lib;
 

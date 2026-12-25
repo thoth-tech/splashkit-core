@@ -4,11 +4,11 @@
 
 #include "catch.hpp"
 
-#include "types.h"
 #include "graphics.h"
 #include "resources.h"
 
 #include "logging_handling.h"
+#include "images.h"
 
 using namespace splashkit_lib;
 

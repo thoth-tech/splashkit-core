@@ -24,6 +24,15 @@ namespace splashkit_lib
     //---------------------------------------------------------------------------------------------------------
 
     /**
+     * Each display value represents a physical display attached to the
+     * computer. You can use this to query the displays position and size.
+     *
+     * @attribute class display
+     * @attribute no_destructor true
+     */
+    typedef struct sk_display *display;
+
+    /**
      * Refreshes the current drawing on all open windows. This must be
      * called to display anything to the screen. This will show all drawing
      * operations, as well as any text being entered by the user.

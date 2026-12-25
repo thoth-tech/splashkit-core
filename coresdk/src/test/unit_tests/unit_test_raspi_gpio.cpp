@@ -4,7 +4,6 @@
 
 #include "catch.hpp"
 
-#include "types.h"
 #include "raspi_gpio.h"
 
 using namespace splashkit_lib;

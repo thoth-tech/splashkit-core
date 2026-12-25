@@ -7,16 +7,17 @@
 //
 
 #include <easylogging++.h>
-#include "types.h"
 #include <iostream>
 #include <map>
 #include <limits>
+#include <string>
 
 using std::map;
 using std::pair;
 using std::cout;
 using std::endl;
 using std::cin;
+using std::string;
 
 namespace splashkit_lib
 {

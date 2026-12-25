@@ -14,7 +14,6 @@
 #include "images.h"
 #include "matrix_2d.h"
 #include "sprites.h"
-#include "types.h"
 namespace splashkit_lib
 {
 
