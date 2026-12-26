@@ -147,10 +147,12 @@ static void run_offline_audio_test()
     delay(5000);
     free_music(dance);
 
-    cout << "\nClosing audio" << endl;
-    close_audio();
-
-    cout << "Audio open after closing (expected 0): " << audio_ready() << endl;
+    if (!audio_was_ready)
+    {
+        cout << "\nClosing audio" << endl;
+        close_audio();
+        cout << "Audio open after closing (expected 0): " << audio_ready() << endl;
+    }
 
     cout << "Offline audio test finished." << endl;
 }

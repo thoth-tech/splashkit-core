@@ -8,6 +8,7 @@
 #include "types.h"
 #include "graphics.h"
 #include "resources.h"
+#include "utility_functions.h"
 #include "web_client.h"
 
 #include "loopback_file_server.h"
@@ -55,9 +56,9 @@ TEST_CASE("can detect non-existent bitmap")
     REQUIRE(has_bitmap("non_existent") == false);
 
     disable_logging(WARNING); // Disables "WARNING -> Unable to locate file for non_existent"
+    const auto restore_logging = finally([] { enable_logging(WARNING); });
     bitmap no_bmp = load_bitmap("non_existent", "non_existent.jpg");
-    enable_logging(WARNING);
-    
+
     REQUIRE(no_bmp == nullptr);
     REQUIRE(has_bitmap("non_existent") == false);
 }
@@ -90,8 +91,8 @@ TEST_CASE("can download a bitmap over loopback", "[bitmap][download_bitmap]")
 TEST_CASE("freeing a resource bundle releases its bitmaps", "[bundles]")
 {
     load_resource_bundle("bitmap_bundle", "bitmap_bundle.txt");
-    CHECK(has_bitmap("bundle_frog"));
-    CHECK(has_bitmap("ufo"));
+    REQUIRE(has_bitmap("bundle_frog"));
+    REQUIRE(has_bitmap("ufo"));
 
     free_resource_bundle("bitmap_bundle");
     CHECK_FALSE(has_bitmap("bundle_frog"));
@@ -104,7 +105,7 @@ TEST_CASE("freeing a resource bundle preserves an already loaded bitmap", "[bund
     REQUIRE(ufo != nullptr);
 
     load_resource_bundle("bitmap_bundle", "bitmap_bundle.txt");
-    CHECK(has_bitmap("bundle_frog"));
+    REQUIRE(has_bitmap("bundle_frog"));
 
     free_resource_bundle("bitmap_bundle");
     CHECK_FALSE(has_bitmap("bundle_frog"));
