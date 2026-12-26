@@ -99,10 +99,13 @@ int main(int argv, char **args)
         if (opt >= 0 && opt < tests.size())
         {
             tests[opt].second();
+            if (SDL_WasInit(SDL_INIT_VIDEO) != 0)
+            {
+                process_events();
+            }
         }
 
         reset_quit();
-        process_events();
     } while (opt != -1);
     return 0;
 }
