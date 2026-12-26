@@ -6,8 +6,9 @@
 //  Copyright © 2016 Andrew Cain. All rights reserved.
 //
 
-#include "bundles.h"
+#include "bundles_internal.h"
 
+#include "animations_internal.h"
 #include "types.h"
 #include "resources.h"
 #include "utility_functions.h"
@@ -62,6 +63,11 @@ namespace splashkit_lib
     }
 
     void load_resource_bundle(const string &name, const string &filename)
+    {
+        detail::load_resource_bundle(name, filename, true);
+    }
+
+    void detail::load_resource_bundle(const string &name, const string &filename, bool load_audio)
     {
         if ( has_resource_bundle(name) )
         {
@@ -129,19 +135,27 @@ namespace splashkit_lib
                 return;
             }
 
+            if (!load_audio && (kind == SOUND_RESOURCE || kind == MUSIC_RESOURCE))
+                return;
+
+            // Nested bundles and animation scripts can load audio indirectly,
+            // so pass the same setting to both loaders.
             switch ( kind )
             {
                 case BUNDLE_RESOURCE:
-                    load_resource_bundle(line_name, line_path);
+                    detail::load_resource_bundle(line_name, line_path, load_audio);
                     if ( ! has_resource_bundle(line_name) ) return;
                     break;
                 case TIMER_RESOURCE:
                     create_timer(line_name);
                     break;
                 case IMAGE_RESOURCE:
+                {
+                    const bool already_loaded = has_bitmap(line_name);
                     rb_load_bitmap(line_name, line_path);
-                    if ( ! has_resource_bundle(line_name) ) return;
+                    if ( already_loaded || ! has_bitmap(line_name) ) return;
                     break;
+                }
                 case FONT_RESOURCE:
                     load_font(line_name, line_path);
                     if ( ! has_font(line_name) ) return;
@@ -155,7 +169,7 @@ namespace splashkit_lib
                     if ( ! has_music(line_name) ) return;
                     break;
                 case ANIMATION_RESOURCE:
-                    load_animation_script(line_name, line_path);
+                    detail::load_animation_script(line_name, line_path, load_audio);
                     if ( ! has_animation_script(line_name) ) return;
                     break;
                 default:

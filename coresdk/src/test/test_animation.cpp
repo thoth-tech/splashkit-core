@@ -6,7 +6,7 @@
 //  Copyright © 2016 Andrew Cain. All rights reserved.
 //
 
-#include "animations.h"
+#include "animations_internal.h"
 #include "images.h"
 #include "graphics.h"
 #include "window_manager.h"
@@ -23,11 +23,15 @@ void run_animation_test()
 {
     vector<string> sequence = { "Walkfront", "WalkLeft", "WalkRight", "WALKBACK", "dance" };
     
-    cout << "Script should not be loaded: " << has_animation_script("kermit");
+    cout << "Animation script already loaded (expected 0): " << has_animation_script("kermit") << '\n';
+
+    const bool with_sound = audio_ready();
+    if (!with_sound)
+        cout << "[WARN] Audio unavailable. Animations will run without sound." << endl;
+
+    animation_script kermit = detail::load_animation_script("kermit", "kermit.txt", with_sound);
     
-    animation_script kermit = load_animation_script("kermit", "kermit.txt");
-    
-    cout << "Script should be loaded: " << has_animation_script("kermit");
+    cout << "Animation script loaded after opening (expected 1): " << has_animation_script("kermit") << endl;
     
     animation anim = create_animation(kermit, "MoonWalkBack");
     
@@ -57,7 +61,7 @@ void run_animation_test()
             it++;
         }
         
-        refresh_screen();
+        refresh_screen(60);
         
         if (quit_requested() ) break;
     }

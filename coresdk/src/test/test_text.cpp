@@ -12,9 +12,9 @@
 #include "color.h"
 #include "utils.h"
 #include "random.h"
-#include "web_client.h"
 #include "basics.h"
 
+#include <iomanip>
 #include <iostream>
 #include <string>
 using namespace std;
@@ -76,8 +76,7 @@ void test_font_auto_load()
             0, 100);
 
 
-    cout << "The next line should fail as the font has not been loaded." << endl;
-    cout << flush;
+    cout << "[EXPECTED] SDK warning when requesting a size for a missing font." << endl;
     font_load_size("fail", 20);
 
     cout << "Checking is size 50 exists. Should be false: " << font_has_size("leaguegothic", 50) << endl;
@@ -121,10 +120,10 @@ void test_string_utils()
     
     vector<string> vec = split(mixedText, ' ');
 
-    cout << "Splitting " << mixedText << " by ' ' gives: ";
-    for (string s : vec)
+    cout << "\nParts after splitting on spaces\n";
+    for (const auto &part : vec)
     {
-        cout << " - " << s << endl;
+        cout << "  " << quoted(part) << '\n';
     }
 }
 
@@ -136,7 +135,7 @@ void run_text_test()
 
     window w = open_window("Test Text", 800, 600);
     
-    cout << "Testing text API" << endl;
+    cout << "\nTesting text API" << endl;
     
     test_load_font();
     test_font_styles();
@@ -145,8 +144,7 @@ void run_text_test()
     load_font("kochi", "kochi-gothic-subst.ttf");
     draw_text("スプラッシュ・キット", COLOR_BLACK, "kochi", 30, 0, 280);
 
-    download_font("brawler", "https://github.com/google/fonts/raw/master/ofl/brawler/Brawler-Regular.ttf", 443);
-    draw_text("Hello World: Brawler!", COLOR_BLACK, "brawler", 30, 0, 350);
+    draw_text("Hello World! (hara.ttf)", COLOR_BLACK, "hara", 30, 0, 350);
     
     refresh_screen();
     delay(5000);
