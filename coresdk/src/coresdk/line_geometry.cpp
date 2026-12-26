@@ -10,6 +10,7 @@
 #include "point_geometry.h"
 #include "utility_functions.h"
 
+#include <algorithm>
 #include <cmath>
 
 namespace splashkit_lib
@@ -58,10 +59,40 @@ namespace splashkit_lib
         vector_2d edge_vector = vector_point_to_point(l.start_point, l.end_point);
         vector_2d origin_to_edge = vector_point_to_point(origin, l.start_point);
 
-        double cross_ray_and_edge = (unit_heading.x * edge_vector.y) - (unit_heading.y * edge_vector.x);
-        if (std::fabs(cross_ray_and_edge) < __DBL_EPSILON__)
+        // The cross product is zero when the ray and segment are parallel.
+        // Allow for rounding at the scale of the two products.
+        constexpr double cross_tolerance_scale = 2.0 * __DBL_EPSILON__;
+        const double ray_edge_x = unit_heading.x * edge_vector.y;
+        const double ray_edge_y = unit_heading.y * edge_vector.x;
+        const double cross_ray_and_edge = ray_edge_x - ray_edge_y;
+        const double parallel_tolerance =
+            cross_tolerance_scale * (std::fabs(ray_edge_x) + std::fabs(ray_edge_y));
+
+        if (std::fabs(cross_ray_and_edge) <= parallel_tolerance)
         {
-            return false;
+            // Check whether the start of the segment lies on the ray's line.
+            const double ray_start_x = unit_heading.x * origin_to_edge.y;
+            const double ray_start_y = unit_heading.y * origin_to_edge.x;
+            const double collinear_tolerance =
+                cross_tolerance_scale * (std::fabs(ray_start_x) + std::fabs(ray_start_y));
+            if (std::fabs(ray_start_x - ray_start_y) > collinear_tolerance)
+            {
+                return false;
+            }
+
+            // Project both endpoints onto the ray to find the overlap.
+            const double start_distance = dot_product(origin_to_edge, unit_heading);
+            const vector_2d origin_to_end = vector_point_to_point(origin, l.end_point);
+            const double end_distance = dot_product(origin_to_end, unit_heading);
+            if (std::max(start_distance, end_distance) < 0.0)
+            {
+                return false; // The entire segment is behind the ray's origin.
+            }
+
+            // If the segment spans the origin, the first hit is at distance zero.
+            hit_distance = std::max(0.0, std::min(start_distance, end_distance));
+            hit_point = point_offset_by(origin, vector_multiply(unit_heading, hit_distance));
+            return true;
         }
 
         double ray_parameter = ((origin_to_edge.x * edge_vector.y) - (origin_to_edge.y * edge_vector.x)) / cross_ray_and_edge;
