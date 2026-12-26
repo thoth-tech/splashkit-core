@@ -438,6 +438,39 @@ TEST_CASE("can perform circle geometry", "[geometry]")
         REQUIRE(hit_point.y == -1000.0);
         REQUIRE(hit_distance == -1000.0);
     }
+    SECTION("a horizontal ray misses a distant circle whose centre is off the ray")
+    {
+        const point_2d origin = point_at(0.0, 0.0);
+        const vector_2d heading = vector_to(1.0, 0.0);
+        const circle c = circle_at(10000.0, 2.0, 1.0);
+
+        REQUIRE_FALSE(circle_perimeter_ray_intersection(origin, heading, c));
+        REQUIRE(ray_circle_perimeter_intersect_distance(origin, heading, c) == -1.0);
+    }
+    SECTION("a diagonal ray hits a tangent circle")
+    {
+        const point_2d origin = point_at(0.0, 0.0);
+        const vector_2d heading = vector_to(3.0, 4.0);
+        const circle c = circle_at(6.0, 33.0, 15.0);
+        point_2d hit_point{};
+        double hit_distance = -1.0;
+
+        REQUIRE(circle_perimeter_ray_intersection(origin, heading, c, hit_point, hit_distance));
+        REQUIRE(hit_point.x == Catch::Detail::Approx(18.0).epsilon(1e-12));
+        REQUIRE(hit_point.y == Catch::Detail::Approx(24.0).epsilon(1e-12));
+        REQUIRE(hit_distance == Catch::Detail::Approx(30.0).epsilon(1e-12));
+        REQUIRE(ray_circle_perimeter_intersect_distance(origin, heading, c) ==
+                Catch::Detail::Approx(30.0).epsilon(1e-12));
+    }
+    SECTION("a diagonal ray just outside tangency misses the circle")
+    {
+        const point_2d origin = point_at(0.0, 0.0);
+        const vector_2d heading = vector_to(3.0, 4.0);
+        const circle c = circle_at(6.0, 33.0 + 1e-10, 15.0);
+
+        REQUIRE_FALSE(circle_perimeter_ray_intersection(origin, heading, c));
+        REQUIRE(ray_circle_perimeter_intersect_distance(origin, heading, c) == -1.0);
+    }
     SECTION("can calculate closest point on circle")
     {
         circle c = circle_at(100.0, 100.0, 50.0);

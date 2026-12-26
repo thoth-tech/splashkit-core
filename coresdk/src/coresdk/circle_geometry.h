@@ -161,11 +161,11 @@ namespace splashkit_lib
      * @return             -1 if the ray does not hit the circle's perimeter, otherwise the
      *                     distance from the origin to the circle bounds.
      */
-    float ray_circle_perimeter_intersect_distance(const point_2d &ray_origin, const vector_2d &ray_heading, const circle &c);
+    double ray_circle_perimeter_intersect_distance(const point_2d &ray_origin, const vector_2d &ray_heading, const circle &c);
 
     /**
      * Detects if a ray intersects a circle.
-     * 
+     *
      * @param origin        The starting point of the ray
      * @param heading       The direction of the ray as a vector
      * @param circ          The circle to check for intersection

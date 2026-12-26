@@ -13,6 +13,7 @@
 #include "line_geometry.h"
 
 #include <cmath>
+#include <limits>
 
 using std::abs;
 
@@ -133,26 +134,63 @@ namespace splashkit_lib
         return true;
     }
 
-    float ray_circle_perimeter_intersect_distance(const point_2d &ray_origin, const vector_2d &ray_heading, const circle &c)
+    double ray_circle_perimeter_intersect_distance(const point_2d &ray_origin, const vector_2d &ray_heading, const circle &c)
     {
-        vector_2d to_circle, unit_heading;
-        float length, v, d_sq, d;
+        const vector_2d unit_heading = unit_vector(ray_heading);
 
-        unit_heading = unit_vector(ray_heading);
-        to_circle = vector_point_to_point(ray_origin, c.center);
-        length = vector_magnitude(to_circle);
-
-        v = dot_product(to_circle, unit_heading);
-        d_sq = c.radius*c.radius - (length*length - v*v);
-
-        if (d_sq < 0.0)
+        // Check for a zero heading. If so, there is no ray to intersect.
+        if (vector_magnitude_squared(unit_heading) < __DBL_EPSILON__)
+        {
             return -1.0;
+        }
 
-        d = sqrt(d_sq);
-        if ((v - d) >= 0.0)
-            return (v - d);
-        else if ((v + d) >= 0.0)
-            return (v + d);
+        const vector_2d to_circle = vector_point_to_point(ray_origin, c.center);
+
+        // Rotate the unit heading 90 degrees to obtain a perpendicular unit vector
+        const vector_2d perpendicular = {
+            -unit_heading.y,
+            unit_heading.x};
+
+        // Project the circle's centre onto the forward and perpendicular axes.
+        const double forward_distance = dot_product(to_circle, unit_heading);
+        // Calculate the sideways distance directly to avoid precision loss when subtracting large, nearly equal squared distances.
+        const double perpendicular_distance = dot_product(to_circle, perpendicular);
+
+        // Use Pythag to calculate the squared distance from the closest point.
+        // I am not using vector_magnitude() here because it returns a sqrt, and we later
+        // need the square. Calculating the square directly avoids precision loss.
+        const double radius_squared = c.radius * c.radius;
+        double half_chord_squared = radius_squared - perpendicular_distance * perpendicular_distance;
+
+        // Calculate a tolerance for tangency (i.e. the ray intersecting the circle at exactly one point). 8.0 is a heuristic attempting to strike a balance between reporting near misses as hits and vice versa.
+        const double tangent_tolerance = 8.0 * std::numeric_limits<double>::epsilon() * radius_squared;
+
+        // Line misses the circle
+        if (half_chord_squared < -tangent_tolerance)
+        {
+            return -1.0;
+        }
+
+        // If it doesn't miss...
+        // Small negative values within tolerance are treated as zero
+        if (half_chord_squared < 0.0)
+        {
+            half_chord_squared = 0.0;
+        }
+        // Calculate the distances to both intersections
+        const double half_chord = std::sqrt(half_chord_squared);
+        const double near_side_hit = forward_distance - half_chord;
+        const double far_side_hit = forward_distance + half_chord;
+
+        // Return the intersection in front of the ray's origin
+        if (near_side_hit >= 0.0)
+        {
+            return near_side_hit;
+        }
+        if (far_side_hit >= 0.0)
+        {
+            return far_side_hit;
+        }
 
         return -1.0;
     }
@@ -173,13 +211,13 @@ namespace splashkit_lib
             return false;
         }
 
-        float distance = ray_circle_perimeter_intersect_distance(origin, unit_heading, circ);
+        double distance = ray_circle_perimeter_intersect_distance(origin, unit_heading, circ);
         if (distance < 0.0f)
         {
             return false;
         }
 
-        hit_distance = static_cast<double>(distance);
+        hit_distance = distance;
         hit_point = point_offset_by(origin, vector_multiply(unit_heading, hit_distance));
         return true;
     }
